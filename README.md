@@ -27,3 +27,6 @@ This version has compiled and launched on Windows, but full-library indexing, ex
 ## Credits
 Independent project; not affiliated with Jellyfin, Sonarr, Radarr, IMDb, TVmaze or TMDB.
 TV data: TVmaze (CC BY-SA). This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## v0.1.6.1
+The Archivist mascot appears on the desktop, browser dashboard, server health and notification views. This version adds grouped series, library analytics, server health, a calendar with date popups, a unified paginated download queue and configurable refresh. The browser is still localhost-only; secure remote access and unattended updates are not implemented. The app's status views depend on supported Jellyfin, Sonarr and Radarr API endpoints. The icon and mascot assets are included for building the installer.

@@ -17,3 +17,5 @@ watch.json
 quality-*.json
 library-*.json
 *.tmp
+notices.json
+window.json
