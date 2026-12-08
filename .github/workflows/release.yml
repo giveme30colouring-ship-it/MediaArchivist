@@ -1,0 +1,50 @@
+name: Windows alpha release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - setup.iss
+      - .github/workflows/release.yml
+permissions:
+  contents: write
+concurrency:
+  group: windows-alpha-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $inno = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $inno)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          }
+          & .\build.ps1
+      - name: Publish versioned prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Select-String -Path setup.iss -Pattern '^AppVersion=(.+)$').Matches[0].Groups[1].Value.Trim()
+          if ($version -notmatch '^\d+(\.\d+){2,3}$') { throw 'Invalid version' }
+          $tag = "v$version"
+          $installer = "installer\NewShit-Setup-$tag.exe"
+          if (!(Test-Path $installer)) { throw 'Installer missing' }
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Output "Release $tag already exists. Not replacing it."
+            exit 0
+          }
+          gh release create $tag $installer --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "New Shit for Jellyfin $tag" --notes 'Experimental Windows x64 alpha. Installer is unsigned. See CHANGELOG.md and README.md for changes, limitations and build instructions.' --prerelease
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
