@@ -19,3 +19,15 @@ library-*.json
 *.tmp
 notices.json
 window.json
+
+updates.json
+torrent-clients.json
+monitor-history.json
+media-requests.json
+page-sizes.json
+display.json
+interest-*.json
+*.b64
+*.log
+verified-updates/
+restore-backup-*/

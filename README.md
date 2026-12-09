@@ -1,36 +1,30 @@
 # New Shit for Jellyfin
-**Version 0.1.5.3 - experimental Windows alpha**
+**v0.2.1.1 — experimental Windows x64 alpha**
 
-A native Windows companion dashboard for Jellyfin, Sonarr and Radarr, with a local browser interface.
+Native Windows desktop dashboard for Jellyfin, Sonarr, Radarr and torrent clients. The Archivist mascot reflects real dashboard activity.
 
 ## Features
-- Recent media, watched indicators, Jellyfin favourites and movie/series details.
-- Daily, weekly and monthly counters; movie/episode breakdown; download queue.
-- Persistent library index, paged browsing, quality-upgrade history and notifications.
-- Release calendars with Sonarr/Radarr, plus TVmaze and optional TMDB discovery in the browser.
-- Password-protected, read-only browser dashboard on localhost (default port 8097).
+- Indexed library, grouped series, favourites, watched and ignored filters, per-page preferences, quality history, calendar and coming-soon releases.
+- TMDB Discover with recommendations seeded from watched/favourite provider IDs, genres, rating, year and additional results; duplicate checks against Jellyfin and Sonarr/Radarr.
+- Read-only qBittorrent, Transmission and Deluge monitoring. qBittorrent has been tested against a live server; other client compatibility needs testing.
+- Private, password-protected browser dashboard with torrent monitoring and Discover requests. A browser request enters a desktop review queue; it never automatically adds media.
+- Bounded speed and availability history, estimated transfer totals, storage forecasts after sufficient samples, notifications, display preferences and optional Archivist animations.
+- Same-account encrypted configuration backup and restore.
+- Opt-in automatic update checks every six hours for this private repository, using a user-provided GitHub fine-grained token with Contents: read. Installers are checked against release SHA-256 metadata and require explicit confirmation. No unattended installation of unsigned executables.
 
-## Build
-Windows x64, .NET 8 SDK, Inno Setup 6. Run from the project directory:
+## Build and test
+Windows x64, .NET 8 SDK and Inno Setup 6:
+```powershell
+powershell -File .\build.ps1
+node browser-selftest.cjs .\publish\NewShit.exe
+```
+The browser test requires Node 24 or a compatible WebSocket runtime and Microsoft Edge. It starts an isolated loopback fixture with synthetic media, random test credentials and a temporary browser profile. It does not access production accounts. Installer: `installer\NewShit-Setup-v0.2.1.1.exe`.
 
-    powershell -File .\build.ps1
+## Configuration and security
+Enter server URLs and API keys in Settings, select the Jellyfin profile, and configure TMDB if desired. Browser access is opt-in via password, localhost or an explicitly selected private LAN IPv4 address. Restrict the firewall to trusted LAN/VPN ranges. Never forward the HTTP listener to the public internet; HTTP is not independently encrypted. An HTTPS reverse proxy is optional. Secrets are encrypted for the current Windows account. Never commit runtime files, backups, API keys, tokens, library data or logs. Keep configuration backups private.
 
-Portable output: publish\NewShit.exe.
-Installer output: installer\NewShit-Setup-v0.1.5.3.exe.
-
-## Configure
-Enter your own server URLs and API keys in Settings; select your Jellyfin profile. Set a browser password of at least 12 characters, or disable browser access. Optional TMDB Read Access Token enables movie discovery. Runtime configuration and local library history live under the current user's LocalAppData\NewShit directory and must not be committed.
-
-## Status and limitations
-This version has compiled and launched on Windows, but full-library indexing, external calendar data, authentication and all API actions require further functional testing. Browser access is local-only; do not expose the HTTP listener to other machines. No Windows service yet. The first library scan can take considerable time. Installer is unsigned. Jellyfin server version compatibility is not guaranteed.
+## Limitations
+Windows startup currently runs after user sign-in; a separate non-interactive service and credential migration are not implemented. Installers are unsigned. GitHub automatic checks require a configured read-only token; authenticated updater download/install still needs end-to-end testing. Browser request approval requires the desktop. Availability is sampled, not continuous uptime; transfer totals are estimates. Extended stability and non-qBittorrent client testing remain outstanding.
 
 ## Credits
-Independent project; not affiliated with Jellyfin, Sonarr, Radarr, IMDb, TVmaze or TMDB.
-TV data: TVmaze (CC BY-SA). This product uses the TMDB API but is not endorsed or certified by TMDB.
-
-## v0.1.6.1
-The Archivist mascot appears on the desktop, browser dashboard, server health and notification views. This version adds grouped series, library analytics, server health, a calendar with date popups, a unified paginated download queue and configurable refresh. The browser is still localhost-only in v0.1.6.1; secure remote access and unattended updates are not implemented. The app's status views depend on supported Jellyfin, Sonarr and Radarr API endpoints. The icon and mascot assets are included for building the installer.
-
-## v0.1.8
-The desktop and browser have centered media cards, grouped recent series, service-logo health cards, matching shared-storage grouping, browser artwork, cached posters, download progress and measured average queue speed, startup with Windows, and diagnostics. Private LAN/VPN access is opt-in and binds only to the selected private IPv4 address, with a password and restricted firewall. Do not forward the port publicly. Direct HTTP is not independently encrypted. Automatic startup runs after Windows user sign-in, not as a system service. Automatic unattended updates are not implemented.
-Service identification icons sourced from https://github.com/homarr-labs/dashboard-icons (Jellyfin, Sonarr, Radarr); respective marks belong to their owners. New Shit is not affiliated with these projects.
+Independent project; not affiliated with Jellyfin, Sonarr, Radarr, IMDb, TVmaze or TMDB. TV data: TVmaze (CC BY-SA). This product uses the TMDB API but is not endorsed or certified by TMDB. Service icons sourced from https://github.com/homarr-labs/dashboard-icons; respective marks belong to their owners.

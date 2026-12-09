@@ -1,3 +1,26 @@
+## v0.2.1.1
+- Include private repository prereleases in optional automatic update checks, with read-only token storage via DPAPI.
+- Verify installer size and SHA-256 against GitHub release metadata; require explicit approval before running unsigned installers.
+- Add short, optional Archivist pose transitions and reduced-motion handling.
+- Add isolated Edge browser integration test: login, pagination, torrent monitoring, Discover review requests, mascot rendering and CSRF rejection.
+- Improve compact media card layout.
+
+## v0.2.0
+- Expanded Discover recommendations, year/genre/rating filtering, additional batches and duplicate checking.
+- Browser torrent monitoring, Discover and desktop-reviewed requests; mobile pagination.
+- Bounded service/transfer history, storage forecasts and stalled download notifications.
+- Overview, compact and accent preferences; same-account configuration backup and restore.
+- Stream service JSON parsing.
+
+## v0.1.11.1
+- Shared page controls, per-section page size and five contextual Archivist poses; original approved artwork.
+## v0.1.10
+- Multiple torrent clients; qBittorrent 5.2+ authentication compatibility, read-only Transmission and Deluge adapters, filters and paging.
+## v0.1.9
+- TMDB Discover, Sonarr/Radarr add confirmation, provider-ID duplicate checks and upcoming-title details.
+## v0.1.8.1–v0.1.8.4
+- Compressed browser snapshots, streamed local index, watched/ignored filters, maximized window, reduced polling and revised health logo placement.
+
 ## v0.1.8
 - Centered cards and headings, improved overview and mobile layout.
 - Group episodes in mixed recent additions and TV Shows, retain actual episode statistics.
