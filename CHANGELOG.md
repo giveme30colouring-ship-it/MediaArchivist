@@ -1,3 +1,19 @@
+## v0.1.8
+- Centered cards and headings, improved overview and mobile layout.
+- Group episodes in mixed recent additions and TV Shows, retain actual episode statistics.
+- Shared storage grouped by server host, path and reported capacity, with service identification logos.
+- Browser artwork, persistent size-bounded poster cache and lower memory-cache limit.
+- Queue progress and average observed download speed.
+- Optional Windows sign-in startup and duplicate-instance guard.
+- Diagnostic summary export and bounded log.
+
+## v0.1.7.1
+- Async browser lifecycle and no unnecessary restart on password changes.
+- Clear settings save result and same-site login form token for mobile browser compatibility.
+
+## v0.1.7
+- Grouped icon-based sidebar, stronger footer and graphical service indicators.
+- Opt-in private LAN/VPN browser access with password, restricted IP binding, and optional HTTPS reverse proxy.
 ## v0.1.6.1
 - Ordinal calendar dates, centered color-coded release counts and day popups.
 - Jellyfin unwatched count and periodic watched-state synchronization.

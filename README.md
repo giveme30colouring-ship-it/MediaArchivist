@@ -1,4 +1,4 @@
-﻿# New Shit for Jellyfin
+# New Shit for Jellyfin
 **Version 0.1.5.3 - experimental Windows alpha**
 
 A native Windows companion dashboard for Jellyfin, Sonarr and Radarr, with a local browser interface.
@@ -29,4 +29,8 @@ Independent project; not affiliated with Jellyfin, Sonarr, Radarr, IMDb, TVmaze 
 TV data: TVmaze (CC BY-SA). This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## v0.1.6.1
-The Archivist mascot appears on the desktop, browser dashboard, server health and notification views. This version adds grouped series, library analytics, server health, a calendar with date popups, a unified paginated download queue and configurable refresh. The browser is still localhost-only; secure remote access and unattended updates are not implemented. The app's status views depend on supported Jellyfin, Sonarr and Radarr API endpoints. The icon and mascot assets are included for building the installer.
+The Archivist mascot appears on the desktop, browser dashboard, server health and notification views. This version adds grouped series, library analytics, server health, a calendar with date popups, a unified paginated download queue and configurable refresh. The browser is still localhost-only in v0.1.6.1; secure remote access and unattended updates are not implemented. The app's status views depend on supported Jellyfin, Sonarr and Radarr API endpoints. The icon and mascot assets are included for building the installer.
+
+## v0.1.8
+The desktop and browser have centered media cards, grouped recent series, service-logo health cards, matching shared-storage grouping, browser artwork, cached posters, download progress and measured average queue speed, startup with Windows, and diagnostics. Private LAN/VPN access is opt-in and binds only to the selected private IPv4 address, with a password and restricted firewall. Do not forward the port publicly. Direct HTTP is not independently encrypted. Automatic startup runs after Windows user sign-in, not as a system service. Automatic unattended updates are not implemented.
+Service identification icons sourced from https://github.com/homarr-labs/dashboard-icons (Jellyfin, Sonarr, Radarr); respective marks belong to their owners. New Shit is not affiliated with these projects.
