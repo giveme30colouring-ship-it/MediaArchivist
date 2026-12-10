@@ -1,4 +1,4 @@
-# Security notes (private alpha)
+# MediaArchivist security notes (experimental beta)
 
 The dashboard handles private media-library data and credentials. Treat it as a trusted-network application, not an internet-facing service.
 

@@ -1,6 +1,8 @@
-# New Shit for Jellyfin
+# MediaArchivist
 
-**v0.3.3 — early public beta / experimental preview**
+**v0.3.4 — rebranded experimental beta source**
+
+MediaArchivist is the new name for the existing Jellyfin companion project. The rebrand retains the Archivist mascot and underlying configuration format. The v0.3.4 installer is pending clean-install and upgrade verification; the previous v0.3.3 prerelease remains available under its original branding.
 
 **Windows desktop + responsive browser dashboard.** Help shape the project: [volunteer for beta testing](../../issues/new/choose), report bugs or suggest features. AI-assisted development; independent and community-driven.
 
@@ -26,7 +28,7 @@ One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clie
 
 ## Installation
 
-The [v0.3.3 prerelease](../../releases/tag/v0.3.3) contains an unsigned, self-contained Windows x64 installer. Verify its SHA-256 before running it: `9e9541a109b49a3acaabeb42e17ea4a2bd3c807afb07fb1ba1b0110308ae6120`. Do not disable Windows security protections. Use a disposable test environment first. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
+Check [GitHub Releases](../../releases) for available builds. Until the new installer has been verified and published, the [v0.3.3 prerelease](../../releases/tag/v0.3.3) remains available under the former name and contains an unsigned, self-contained Windows x64 installer. Verify its SHA-256 before running it: `9e9541a109b49a3acaabeb42e17ea4a2bd3c807afb07fb1ba1b0110308ae6120`. Do not disable Windows security protections. Use a disposable test environment first. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
 
 Browser access is optional. Set a unique administrator password and optionally a different read-only password. Bind to localhost or a private LAN IP assigned to the computer. Use a trusted private LAN/VPN; HTTP is not independently encrypted. Do not forward the port to the public internet. A trusted HTTPS reverse proxy may be configured using the optional HTTPS origin setting.
 
@@ -36,7 +38,7 @@ Windows x64, .NET 8 SDK and Inno Setup 6:
 
 ```powershell
 powershell -File .\build.ps1
-node browser-selftest.cjs .\publish\NewShit.exe
+node browser-selftest.cjs .\publish\MediaArchivist.exe
 ```
 
 The integration test requires a recent Node runtime with WebSocket support and Microsoft Edge. It uses a synthetic library, isolated credentials, loopback and temporary browser profiles. The current test suite covers administrator and read-only login, unauthorized requests, CSRF, library controls, discovery, requests, simulated direct adds, monitoring, 19 responsive pages and Watch Later. It does not modify a real library.
@@ -52,7 +54,7 @@ The integration test requires a recent Node runtime with WebSocket support and M
 
 ## Release status
 
-This is an experimental public preview, not a production-ready release. A clean Windows 10 x64 installation, all 18 native navigation pages, synthetic browser authentication and read-only enforcement, uninstall and reinstall have passed. Actual provider setup, older-version upgrades, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). No project-wide open-source licence has been selected; public visibility is not a licence to redistribute. Please do not post credentials, private library information or vulnerability details in public issues.
+This is an experimental public preview, not a production-ready release. The previous v0.3.3 build passed clean Windows 10 x64 installation, uninstall and reinstall. The v0.3.4 rebrand passed all 18 native navigation pages and the synthetic browser integration suite (19 pages at four viewport widths); its installer migration remains to be verified. Actual provider setup, older-version upgrades, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). No project-wide open-source licence has been selected; public visibility is not a licence to redistribute. Please do not post credentials, private library information or vulnerability details in public issues.
 
 ## Credits
 

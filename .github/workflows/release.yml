@@ -1,4 +1,4 @@
-name: Windows alpha release
+name: MediaArchivist Windows beta candidate
 on:
   workflow_dispatch:
   push:
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: windows-alpha-release
+  group: mediaarchivist-windows-beta
   cancel-in-progress: false
 jobs:
   release:
@@ -30,7 +30,7 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
           }
           & .\build.ps1
-      - name: Publish versioned prerelease
+      - name: Prepare versioned draft prerelease
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,12 +39,12 @@ jobs:
           $version = (Select-String -Path setup.iss -Pattern '^AppVersion=(.+)$').Matches[0].Groups[1].Value.Trim()
           if ($version -notmatch '^\d+(\.\d+){2,3}$') { throw 'Invalid version' }
           $tag = "v$version"
-          $installer = "installer\NewShit-Setup-$tag.exe"
+          $installer = "installer\MediaArchivist-Setup-$tag.exe"
           if (!(Test-Path $installer)) { throw 'Installer missing' }
           gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
           if ($LASTEXITCODE -eq 0) {
             Write-Output "Release $tag already exists. Not replacing it."
             exit 0
           }
-          gh release create $tag $installer --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "New Shit for Jellyfin $tag" --notes 'Experimental Windows x64 alpha. Installer is unsigned. See CHANGELOG.md and README.md for changes, limitations and build instructions.' --prerelease
+          gh release create $tag $installer --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "MediaArchivist $tag" --notes 'Experimental Windows x64 beta candidate. Installer is unsigned; install/upgrade verification required before publishing. See CHANGELOG.md and README.md for changes, limitations and build instructions.' --prerelease --draft
           if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }

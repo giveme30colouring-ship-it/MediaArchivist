@@ -1,6 +1,7 @@
-# Public release readiness — v0.3.3
+# MediaArchivist public release readiness — v0.3.4
 
 ## Implemented / verified in development
+- v0.3.4 rebrand: all 18 native navigation pages and the isolated 19-page browser integration suite passed; regenerated three synthetic screenshots and a WebM demonstration. Installer upgrade, startup migration and clean installation need verification.
 - Native desktop (all 18 navigation pages exercised) and 19-page responsive browser dashboard; isolated Edge integration suite passed 27 core checks, including administrator/read-only authorization, CSRF, media controls and cinema artwork.
 - First-run interactive configuration for new installations, connection tests, Watch Later, list/compact/poster views, tray hide.
 - Backdrops, actor images/profile links, similar titles and richer provider details.
@@ -21,4 +22,4 @@
 - Final redistribution rights and notices review; owner approval for original-code licence and public distribution; see THIRD-PARTY-NOTICES.md.
 - Owner approval for public repository and issue tracker; adapt public release update flow.
 
-Keep the repository private until the release gates are satisfied.
+The repository is public as an experimental preview. Keep new release candidates in draft until installation and migration tests have passed; production readiness remains gated.

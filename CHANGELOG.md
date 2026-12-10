@@ -1,3 +1,8 @@
+## v0.3.4 — MediaArchivist
+- Rebrand desktop, browser, installer, application identity, repository and synthetic promotional previews.
+- Preserve legacy configuration storage, device identity, browser preferences and installer upgrade identity for compatibility. Installer migration requires verification before public release.
+- Rebranded desktop and browser integration checks passed using isolated synthetic data.
+
 ## v0.3.3
 - Native desktop button styles, wrapping card actions, library view picker, contextual toolbar, explicit details buttons, optional notifications and close-to-tray.
 - Shared stability report with version-specific observed time, resource peaks, restart/gap counts and export on desktop.

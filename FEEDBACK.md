@@ -1,6 +1,6 @@
-# Feedback and beta testing
+# MediaArchivist feedback and beta testing
 
-Use the [issue chooser](../../issues/new/choose) to report a bug, suggest a feature, or submit structured beta feedback. The development repository remains private until the release gates are met. Public links will be provided with the public beta.
+Use the [issue chooser](../../issues/new/choose) to report a bug, suggest a feature, or submit structured beta feedback. The repository is public as an experimental preview; release gates remain outstanding.
 
 ## Testing both interfaces
 
