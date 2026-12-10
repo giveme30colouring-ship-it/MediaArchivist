@@ -1,3 +1,11 @@
+## v0.2.3
+- Browser action centre, monitoring history and transfer speed graphs.
+- qBittorrent observed counter deltas, with resets and observation gaps excluded; speed estimates when counters are unavailable.
+- Authenticated remote torrent refresh with a 30-second manual cooldown.
+- Browser pending request cancellation, suggestion dismissal/restore and Discover filters/sorting.
+- Desktop and browser activity category filters, search and paging; browser refreshes avoid active input.
+- Expanded isolated Edge integration suite passed twelve checks.
+
 ## v0.2.2
 - Overview action centre; Discover sorting, dismissed suggestions and verified-only filtering.
 - Authenticated browser Discover posters, bounded shared external poster cache and concurrent request deduplication.

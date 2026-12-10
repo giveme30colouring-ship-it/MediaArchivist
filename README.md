@@ -1,5 +1,5 @@
 # New Shit for Jellyfin
-**v0.2.2 — experimental Windows x64 alpha**
+**v0.2.3 — experimental Windows x64 alpha**
 
 Native Windows desktop dashboard for Jellyfin, Sonarr, Radarr and torrent clients. The Archivist mascot reflects real dashboard activity.
 
@@ -7,8 +7,8 @@ Native Windows desktop dashboard for Jellyfin, Sonarr, Radarr and torrent client
 - Indexed library, grouped series, favourites, watched and ignored filters, per-page preferences, quality history, calendar and coming-soon releases.
 - TMDB Discover with recommendations seeded from watched/favourite provider IDs, genres, rating, year and additional results; duplicate checks against Jellyfin and Sonarr/Radarr; dismissible suggestions, sorting and verified-only filtering.
 - Read-only qBittorrent, Transmission and Deluge monitoring. qBittorrent has been tested against a live server; other client compatibility needs testing.
-- Private, password-protected browser dashboard with torrent monitoring and Discover requests. A browser request enters a desktop review queue; it never automatically adds media.
-- Overview action centre, bounded speed and availability history, estimated transfer totals, storage forecasts after sufficient samples, notifications, display preferences and optional Archivist animations.
+- Private, password-protected browser dashboard with torrent monitoring, remote refresh, monitoring history, Discover preferences and request cancellation. A browser request enters a desktop review queue; it never automatically adds media.
+- Overview action centre, bounded speed and availability history, observed client counter deltas where available, otherwise estimated transfer totals, storage forecasts after sufficient samples, notifications, display preferences and optional Archivist animations.
 - Same-account encrypted configuration backup and restore.
 - Opt-in automatic update checks every six hours for this private repository, using a user-provided GitHub fine-grained token with Contents: read. Installers are checked against release SHA-256 metadata and require explicit confirmation. No unattended installation of unsigned executables.
 
@@ -18,7 +18,7 @@ Windows x64, .NET 8 SDK and Inno Setup 6:
 powershell -File .\build.ps1
 node browser-selftest.cjs .\publish\NewShit.exe
 ```
-The browser test requires Node 24 or a compatible WebSocket runtime and Microsoft Edge. It starts an isolated loopback fixture with synthetic media, random test credentials and a temporary browser profile. It does not access production accounts. Installer: `installer\NewShit-Setup-v0.2.2.exe`.
+The browser test requires Node 24 or a compatible WebSocket runtime and Microsoft Edge. It starts an isolated loopback fixture with synthetic media, random test credentials and a temporary browser profile. It does not access production accounts. Installer: `installer\NewShit-Setup-v0.2.3.exe`.
 
 ## Configuration and security
 Enter server URLs and API keys in Settings, select the Jellyfin profile, and configure TMDB if desired. Browser access is opt-in via password, localhost or an explicitly selected private LAN IPv4 address. Restrict the firewall to trusted LAN/VPN ranges. Never forward the HTTP listener to the public internet; HTTP is not independently encrypted. An HTTPS reverse proxy is optional. Secrets are encrypted for the current Windows account. Never commit runtime files, backups, API keys, tokens, library data or logs. Keep configuration backups private.
