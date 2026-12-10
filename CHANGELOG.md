@@ -1,6 +1,6 @@
 ## v0.3.5 — installer migration correction
 - Preserve an existing after-sign-in startup shortcut across installer upgrades, including silent installations; create the renamed shortcut and remove the old one. Startup remains opt-in for new installations; disable it from the application settings if desired.
-- v0.3.4 remains an unpublished candidate; executable and four existing data files migrated successfully on ComTEST, but its startup shortcut migration failed. Retest v0.3.5 before publication.
+- v0.3.4 remains an unpublished candidate; executable and four existing data files migrated successfully on ComTEST, but its startup shortcut migration failed. The exact v0.3.5 GitHub installer passed Windows 10 clean installation, v0.3.3 upgrade, data and startup preservation, launch and unauthenticated API rejection. Published as an experimental prerelease.
 
 ## v0.3.4 — MediaArchivist
 - Rebrand desktop, browser, installer, application identity, repository and synthetic promotional previews.
