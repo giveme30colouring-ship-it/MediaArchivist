@@ -2,14 +2,14 @@
 SetupIconFile=MediaArchivist.ico
 AppName=MediaArchivist
 AppId=New Shit for Jellyfin
-AppVersion=0.3.4
+AppVersion=0.3.5
 DefaultDirName={localappdata}\Programs\NewShit
 DefaultGroupName=MediaArchivist
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=installer
-OutputBaseFilename=MediaArchivist-Setup-v0.3.4
+OutputBaseFilename=MediaArchivist-Setup-v0.3.5
 UninstallDisplayIcon={app}\MediaArchivist.exe
 AppMutex=Local\NewShitDesktop
 [InstallDelete]
@@ -24,13 +24,20 @@ Name: startup; Description: "Start with Windows"; Flags: unchecked
 [Icons]
 Name: "{group}\MediaArchivist"; Filename: "{app}\MediaArchivist.exe"
 Name: "{userdesktop}\MediaArchivist"; Filename: "{app}\MediaArchivist.exe"
-Name: "{userstartup}\MediaArchivist"; Filename: "{app}\MediaArchivist.exe"; Tasks: startup
+Name: "{userstartup}\MediaArchivist"; Filename: "{app}\MediaArchivist.exe"; Check: CreateStartupShortcut
 [Run]
 Filename: "{app}\MediaArchivist.exe"; Description: "Launch MediaArchivist"; Flags: nowait postinstall skipifsilent
 
 [Code]
+var
+  StartupWasEnabled: Boolean;
 procedure InitializeWizard();
 begin
-  if FileExists(ExpandConstant('{userstartup}\New Shit.lnk')) then
-    WizardSelectTasks('startup');
+  StartupWasEnabled := FileExists(ExpandConstant('{userstartup}\New Shit.lnk')) or
+    FileExists(ExpandConstant('{userstartup}\MediaArchivist.lnk'));
+  if StartupWasEnabled then WizardSelectTasks('startup');
+end;
+function CreateStartupShortcut(): Boolean;
+begin
+  Result := StartupWasEnabled or WizardIsTaskSelected('startup');
 end;

@@ -1,8 +1,8 @@
 # MediaArchivist
 
-**v0.3.4 — rebranded experimental beta source**
+**v0.3.5 — rebranded experimental beta source**
 
-MediaArchivist is the new name for the existing Jellyfin companion project. The rebrand retains the Archivist mascot and underlying configuration format. The v0.3.4 installer is pending clean-install and upgrade verification; the previous v0.3.3 prerelease remains available under its original branding.
+MediaArchivist is the new name for the existing Jellyfin companion project. The rebrand retains the Archivist mascot and underlying configuration format. The v0.3.5 installer includes a startup-shortcut migration correction and is pending clean-install and upgrade verification; the previous v0.3.3 prerelease remains available under its original branding.
 
 **Windows desktop + responsive browser dashboard.** Help shape the project: [volunteer for beta testing](../../issues/new/choose), report bugs or suggest features. AI-assisted development; independent and community-driven.
 
@@ -54,7 +54,7 @@ The integration test requires a recent Node runtime with WebSocket support and M
 
 ## Release status
 
-This is an experimental public preview, not a production-ready release. The previous v0.3.3 build passed clean Windows 10 x64 installation, uninstall and reinstall. The v0.3.4 rebrand passed all 18 native navigation pages and the synthetic browser integration suite (19 pages at four viewport widths); its installer migration remains to be verified. Actual provider setup, older-version upgrades, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). No project-wide open-source licence has been selected; public visibility is not a licence to redistribute. Please do not post credentials, private library information or vulnerability details in public issues.
+This is an experimental public preview, not a production-ready release. The previous v0.3.3 build passed clean Windows 10 x64 installation, uninstall and reinstall. The v0.3.4 rebrand passed all 18 native navigation pages and the synthetic browser integration suite (19 pages at four viewport widths). A Windows 10 upgrade preserved the executable, uninstall identity and all four existing data files; the startup shortcut did not migrate. v0.3.5 corrects this issue and requires retesting. Actual provider setup, older-version upgrades, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). No project-wide open-source licence has been selected; public visibility is not a licence to redistribute. Please do not post credentials, private library information or vulnerability details in public issues.
 
 ## Credits
 

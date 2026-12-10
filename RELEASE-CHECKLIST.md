@@ -1,6 +1,7 @@
-# MediaArchivist public release readiness — v0.3.4
+# MediaArchivist public release readiness — v0.3.5
 
 ## Implemented / verified in development
+- ComTEST v0.3.3 → v0.3.4: installer completed; old executable removed, all four existing data files unchanged, one renamed uninstall entry. Startup shortcut was lost; v0.3.5 contains a correction and must be retested before publication.
 - v0.3.4 rebrand: all 18 native navigation pages and the isolated 19-page browser integration suite passed; regenerated three synthetic screenshots and a WebM demonstration. Installer upgrade, startup migration and clean installation need verification.
 - Native desktop (all 18 navigation pages exercised) and 19-page responsive browser dashboard; isolated Edge integration suite passed 27 core checks, including administrator/read-only authorization, CSRF, media controls and cinema artwork.
 - First-run interactive configuration for new installations, connection tests, Watch Later, list/compact/poster views, tray hide.
