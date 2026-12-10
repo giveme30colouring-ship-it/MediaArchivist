@@ -22,6 +22,10 @@ const button=(label)=>ev('Array.from(document.querySelectorAll("button")).find(b
 await call('Runtime.enable');await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:origin+'/'});
 await check('!!document.querySelector("#password")','Login form missing');await ev('document.querySelector("#password").value='+JSON.stringify(ready.password)+';document.querySelector("form").requestSubmit();true');
 await check('document.querySelectorAll("article.card").length===36','Signed-in media cards did not load');console.log('PASS: actual sign-in and overview media cards');
+let policy=await ev('fetch("/").then(r=>r.headers.get("Content-Security-Policy"))');if(!/script-src 'nonce-[A-Za-z0-9+/=]+';/.test(policy)||policy.includes("script-src 'unsafe-inline'"))throw Error('Nonce CSP missing');
+const cookieData=await call('Network.getCookies',{urls:[origin]});const cookie=cookieData.cookies.map(x=>x.name+'='+x.value).join('; ');const originCsrf=cookieData.cookies.find(x=>x.name==='newshit_csrf').value;
+for(let fakeOrigin of ['null','https://example.invalid']){let r=await fetch(origin+'/api/library/seen',{method:'POST',headers:{Cookie:cookie,Origin:fakeOrigin,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf:originCsrf})});if(r.status!==403)throw Error('Cross-origin write was not blocked: '+r.status)}
+console.log('PASS: nonce CSP and opaque/cross-origin write rejection');
 await button('Next ›');await check('document.querySelector(".pager")?.textContent.includes("Page 2 of 3")','Next-page navigation failed');
 await ev('(()=>{let c=document.querySelector(".pager select");c.value="12";c.dispatchEvent(new Event("change"));return true})()');await check('document.querySelectorAll("article.card").length===12','Page-size selector failed');console.log('PASS: pagination and per-page selection');
 await button('Torrent Clients');await check('document.querySelectorAll(".torRow").length===25','Torrent rows not loaded');console.log('PASS: authenticated torrent monitoring');

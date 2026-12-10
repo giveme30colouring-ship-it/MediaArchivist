@@ -1,6 +1,6 @@
 # New Shit for Jellyfin
 
-**v0.3.2 — private development alpha**
+**v0.3.3 — private development alpha**
 
 One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clients, with a responsive private browser interface and the Archivist mascot.
 
@@ -11,7 +11,7 @@ One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clie
 - Read-only qBittorrent, Transmission and Deluge monitoring, transfer history, storage forecasts and service availability samples.
 - Browser interface with 19 pages, cinema backdrops, cast photos/profile links, similar titles, rich details, requests, optional direct additions with confirmation, separate administrator and read-only passwords.
 - Poster, compact and list views, per-page preferences, interactive first-run Archivist configuration and connection tests.
-- Same-account encrypted configuration backup, Windows tray and after-sign-in startup, opt-in private GitHub update checks.
+- Same-account encrypted configuration backup, optional close-to-tray and privacy-preserving desktop notifications, after-sign-in startup, shared stability summaries, opt-in private GitHub update checks.
 - Home-screen manifest and icons; installability depends on browser and secure origin. No offline caching of private media. Optional foreground browser notifications require a supported secure browser and permission.
 
 ## Preview (synthetic data)

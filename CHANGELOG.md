@@ -1,3 +1,9 @@
+## v0.3.3
+- Native desktop button styles, wrapping card actions, library view picker, contextual toolbar, explicit details buttons, optional notifications and close-to-tray.
+- Shared stability report with version-specific observed time, resource peaks, restart/gap counts and export on desktop.
+- Nonce-based script CSP, strict Origin checks, session replacement and multi-tab CSRF fix.
+- 27 browser checks passed; all 18 native navigation pages exercised using isolated data. NuGet package vulnerability scan reported none from configured sources.
+
 ## v0.3.2
 - Cinema backdrops, clickable cast portraits and similar titles in desktop/browser details, via scoped authenticated artwork routes.
 - Interactive first-run setup, optional foreground browser notifications, redirect protection and five-minute stability sampling.

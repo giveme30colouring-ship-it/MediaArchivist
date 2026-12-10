@@ -10,3 +10,6 @@ The dashboard handles private media-library data and credentials. Treat it as a 
 - Direct media additions are off by default, require administrator access and an explicit confirmation, and are checked against live ownership again.
 - Update checks are optional. Release asset SHA-256 is checked against GitHub metadata; unsigned installers still require explicit execution approval. Hash checks are not a substitute for code signing.
 - Security tests are preliminary, not an independent audit. Report concerns privately to the repository owner; avoid posting credentials or private library contents in issues.
+
+## v0.3.3 hardening
+Nonce-based script policy; cross-origin and opaque-origin writes rejected; same-origin referrer policy; CSRF token retained between same-browser tabs; prior session revoked on successful re-login. Browser integration tests passed. NuGet scan reported no vulnerable packages from configured sources; this is not an audit of the complete self-contained runtime or application.

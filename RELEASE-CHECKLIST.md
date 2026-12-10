@@ -1,14 +1,14 @@
-# Public release readiness — v0.3.2
+# Public release readiness — v0.3.3
 
 ## Implemented / verified in development
-- Native desktop and 19-page responsive browser dashboard; isolated Edge integration suite passed 26 core checks, including administrator/read-only authorization, CSRF, media controls and cinema artwork.
+- Native desktop (all 18 navigation pages exercised) and 19-page responsive browser dashboard; isolated Edge integration suite passed 27 core checks, including administrator/read-only authorization, CSRF, media controls and cinema artwork.
 - First-run interactive configuration for new installations, connection tests, Watch Later, list/compact/poster views, tray hide.
 - Backdrops, actor images/profile links, similar titles and richer provider details.
 - Optional notifications while the page is open; secure-context and browser permission dependent.
 - Home-screen manifest and icons. No offline private library cache.
-- Seven-day sample logging started: five-minute process and connection samples with 14-day retention.
+- Version-specific stability report and sample logging started: five-minute process and connection samples with 14-day retention.
 - Sanitized screenshots and short WebM screenshot slideshow; private source and release documentation backed up.
-- Local Windows x64 installer compiled. Existing-machine upgrade validation is separate from a fresh-machine test.
+- Previous v0.3.2 installer upgrade passed; v0.3.3 binary installed and release build pending. NuGet package audit reported no vulnerable packages from configured sources. Fresh-machine and independent security tests remain required.
 
 ## Release gates remaining
 - Complete UI-independent service architecture and secure pre-sign-in migration; see SERVICE-DESIGN.md.
