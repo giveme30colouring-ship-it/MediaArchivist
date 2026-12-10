@@ -1,3 +1,9 @@
+## v0.2.4
+- Browser parity: library date filters and sorting, watched/favourite actions, title dialogs, upcoming artwork, calendar day paging, active downloads, actual library and health refresh, storage forecasts and 14-day additions chart.
+- Browser-specific appearance preferences, About and Updates pages; responsive navigation and focus styling.
+- Optional direct browser media additions (off by default), session-bound expiring confirmations, profile/root selection, fresh duplicate checks and shared desktop/browser add gate.
+- Expanded isolated Edge tests: 16 checks passed at desktop and mobile viewport widths; actual library writes were not exercised.
+
 ## v0.2.3
 - Browser action centre, monitoring history and transfer speed graphs.
 - qBittorrent observed counter deltas, with resets and observation gaps excluded; speed estimates when counters are unavailable.

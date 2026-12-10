@@ -1,14 +1,14 @@
 [Setup]
 SetupIconFile=NewShit.ico
 AppName=New Shit for Jellyfin
-AppVersion=0.2.3
+AppVersion=0.2.4
 DefaultDirName={localappdata}\Programs\NewShit
 DefaultGroupName=New Shit
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=installer
-OutputBaseFilename=NewShit-Setup-v0.2.3
+OutputBaseFilename=NewShit-Setup-v0.2.4
 UninstallDisplayIcon={app}\NewShit.exe
 [Files]
 Source: "publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
