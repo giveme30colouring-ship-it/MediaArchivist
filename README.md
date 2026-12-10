@@ -1,30 +1,49 @@
 # New Shit for Jellyfin
-**v0.2.4 — experimental Windows x64 alpha**
 
-Native Windows desktop dashboard for Jellyfin, Sonarr, Radarr and torrent clients. The Archivist mascot reflects real dashboard activity.
+**v0.3.1 — private development alpha**
+
+One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clients, with a responsive private browser interface and the Archivist mascot.
 
 ## Features
-- Indexed library, grouped series, favourites, watched and ignored filters, per-page preferences, quality history, calendar and coming-soon releases.
-- TMDB Discover with recommendations seeded from watched/favourite provider IDs, genres, rating, year and additional results; duplicate checks against Jellyfin and Sonarr/Radarr; dismissible suggestions, sorting and verified-only filtering.
-- Read-only qBittorrent, Transmission and Deluge monitoring. qBittorrent has been tested against a live server; other client compatibility needs testing.
-- Private, password-protected browser dashboard with torrent monitoring, remote refresh, monitoring history, Discover preferences and request cancellation. Browser requests enter a desktop review queue by default. The Windows administrator may opt in to direct browser additions; each requires explicit confirmation, profile/root selection and a fresh duplicate check.
-- Overview action centre, bounded speed and availability history, observed client counter deltas where available, otherwise estimated transfer totals, storage forecasts after sufficient samples, notifications, display preferences and optional Archivist animations.
-- Same-account encrypted configuration backup and restore.
-- Opt-in automatic update checks every six hours for this private repository, using a user-provided GitHub fine-grained token with Contents: read. Installers are checked against release SHA-256 metadata and require explicit confirmation. No unattended installation of unsigned executables.
 
-## Build and test
+- Library browsing, series grouping, watched/unwatched filters, favourites, Watch Later, quality history, calendar and upcoming media.
+- TMDB Discover with recommendation seeds, genres, rating/year filters and verified duplicate checks.
+- Read-only qBittorrent, Transmission and Deluge monitoring, transfer history, storage forecasts and service availability samples.
+- Browser interface with 19 pages, rich title details, requests, optional direct additions with confirmation, separate administrator and read-only passwords.
+- Poster, compact and list views, per-page preferences, first-run Archivist setup guide and connection tests.
+- Same-account encrypted configuration backup, Windows tray and after-sign-in startup, opt-in private GitHub update checks.
+- Home-screen manifest and icons; installability depends on browser and secure origin. No offline caching of private media.
+
+## Installation
+
+Download the Windows x64 installer from the private [releases](../../releases) page. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
+
+Browser access is optional. Set a unique administrator password and optionally a different read-only password. Bind to localhost or a private LAN IP assigned to the computer. Use a trusted private LAN/VPN; HTTP is not independently encrypted. Do not forward the port to the public internet. A trusted HTTPS reverse proxy may be configured using the optional HTTPS origin setting.
+
+## Build and tests
+
 Windows x64, .NET 8 SDK and Inno Setup 6:
+
 ```powershell
 powershell -File .\build.ps1
 node browser-selftest.cjs .\publish\NewShit.exe
 ```
-The browser test requires Node 24 or a compatible WebSocket runtime and Microsoft Edge. It starts an isolated loopback fixture with synthetic media, random test credentials and a temporary browser profile. It does not access production accounts. Installer: `installer\NewShit-Setup-v0.2.4.exe`.
 
-## Configuration and security
-Enter server URLs and API keys in Settings, select the Jellyfin profile, and configure TMDB if desired. Browser access is opt-in via password, localhost or an explicitly selected private LAN IPv4 address. Restrict the firewall to trusted LAN/VPN ranges. Never forward the HTTP listener to the public internet; HTTP is not independently encrypted. An HTTPS reverse proxy is optional. Secrets are encrypted for the current Windows account. Never commit runtime files, backups, API keys, tokens, library data or logs. Keep configuration backups private.
+The integration test requires a recent Node runtime with WebSocket support and Microsoft Edge. It uses a synthetic library, isolated credentials, loopback and temporary browser profiles. The current test suite covers administrator and read-only login, unauthorized requests, CSRF, library controls, discovery, requests, simulated direct adds, monitoring, 19 responsive pages and Watch Later. It does not modify a real library.
 
-## Limitations
-Windows startup currently runs after user sign-in; a separate non-interactive service and credential migration are not implemented. Installers are unsigned. GitHub automatic checks require a configured read-only token; authenticated updater download/install still needs end-to-end testing. Browser requests require desktop review unless direct additions are enabled. Server credentials, connection configuration, Windows startup, backups and installer execution remain desktop-only. Availability is sampled, not continuous uptime; transfer totals are estimates. Extended stability and non-qBittorrent client testing remain outstanding.
+## Troubleshooting
+
+- Connection failed: verify the service URL, key, network and selected Jellyfin profile using Test connections and Server Health.
+- Discover empty: verify the TMDB read access token and duplicate-checking services. Existing/unverified titles may be hidden.
+- Browser unavailable: verify the selected private IP, port, password and LAN/VPN firewall scope. Do not use public port forwarding.
+- Read-only sign-in: browsing is allowed; all API POST changes and manual server refreshes are rejected. Use administrator access for management.
+- Missing metadata: details and artwork depend on provider data.
+- Update checks: private repository requires a fine-grained Contents: read token. Installer SHA-256 is verified; unsigned installation requires approval.
+
+## Release status
+
+This remains a private alpha. See [release readiness](RELEASE-CHECKLIST.md) and [security notes](SECURITY.md). Pre-sign-in service hosting, signed installers, actual Safari/Android install testing and extended stability testing are not complete. Do not market this build as a production-ready public release.
 
 ## Credits
-Independent project; not affiliated with Jellyfin, Sonarr, Radarr, IMDb, TVmaze or TMDB. TV data: TVmaze (CC BY-SA). This product uses the TMDB API but is not endorsed or certified by TMDB. Service icons sourced from https://github.com/homarr-labs/dashboard-icons; respective marks belong to their owners.
+
+Independent project; not affiliated with Jellyfin, Sonarr, Radarr, IMDb, TVmaze or TMDB. TV data: TVmaze (CC BY-SA). This product uses the TMDB API but is not endorsed or certified by TMDB. Service icons sourced from https://github.com/homarr-labs/dashboard-icons; respective marks belong to their owners. Original Archivist artwork retained. Third-party licence and trademark review is required before public distribution.

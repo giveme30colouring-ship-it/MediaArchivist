@@ -33,3 +33,6 @@ verified-updates/
 restore-backup-*/
 
 discover-dismissed-*.json
+
+later-*.json
+setup-guide-seen.json

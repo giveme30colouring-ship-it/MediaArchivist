@@ -1,3 +1,14 @@
+## v0.3.1
+- Separate administrator and optional read-only browser passwords; all API writes rejected for reader sessions, settings changes revoke sessions.
+- Expanded isolated Edge tests (25 checks passed).
+## v0.3.0
+- Profile-scoped shared Watch Later, desktop/browser list views, first-run Archivist setup guide, connection testing, tray hide and atomic saves.
+- Home-screen manifest and app icons; actual device installation requires verification.
+## v0.2.5
+- Consistent responsive browser controls, richer media and Discover details, clickable posters and extended viewport tests.
+## v0.2.4.1
+- Collapsible browser navigation, automatic initial Discover browse and progressive results.
+
 ## v0.2.4
 - Browser parity: library date filters and sorting, watched/favourite actions, title dialogs, upcoming artwork, calendar day paging, active downloads, actual library and health refresh, storage forecasts and 14-day additions chart.
 - Browser-specific appearance preferences, About and Updates pages; responsive navigation and focus styling.
