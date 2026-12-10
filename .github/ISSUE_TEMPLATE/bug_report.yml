@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a problem in the Windows application or browser dashboard
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use synthetic examples where possible. Never include API keys, passwords, cookies, private server addresses, account names, or unredacted logs/screenshots.
+        For a possible security vulnerability, see SECURITY.md instead of opening a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: New Shit version
+      placeholder: v0.3.3
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface
+      options:
+        - Windows desktop
+        - Browser dashboard
+        - Both
+        - Installer or updater
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows version and browser (if applicable)
+      placeholder: Windows 11 x64 / Edge / Android Chrome / iOS Safari
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Optional redacted diagnostic summary or screenshot
+      description: Remove all private data before attaching.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Privacy
+      options:
+        - label: I have removed credentials, private addresses and personal library information.
+          required: true

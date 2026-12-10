@@ -1,0 +1,62 @@
+name: Beta testing feedback
+description: Share structured feedback on installation, usability and performance
+title: "[Beta]: "
+body:
+  - type: markdown
+    attributes:
+      value: Use a disposable test library for changes. Only submit redacted or synthetic information; this issue may become public.
+  - type: input
+    id: version
+    attributes:
+      label: Version tested
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system, CPU, RAM and browser
+    validations:
+      required: true
+  - type: checkboxes
+    id: tested
+    attributes:
+      label: What did you actually test?
+      options:
+        - label: Fresh installation and setup
+        - label: Desktop library pages and details
+        - label: Browser login, navigation and details
+        - label: Discover and duplicate checks
+        - label: Read-only access and permissions
+        - label: Watch Later and preferences
+        - label: Calendar, torrents and health
+        - label: Upgrade or uninstall
+        - label: Mobile browser
+  - type: dropdown
+    id: experience
+    attributes:
+      label: Overall usability
+      options:
+        - Excellent
+        - Good
+        - Acceptable
+        - Difficult
+        - Unusable
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What worked, what failed, and how responsive was it?
+    validations:
+      required: true
+  - type: textarea
+    id: priorities
+    attributes:
+      label: Most important improvement
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: My report contains no credentials, private URLs or personal library information.
+          required: true

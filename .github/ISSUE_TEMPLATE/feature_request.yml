@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a desktop or browser improvement
+title: "[Feature]: "
+body:
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface
+      options:
+        - Windows desktop
+        - Browser dashboard
+        - Both
+        - Installer or updater
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Proposed improvement
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context (optional)
+      description: Do not include private media or credentials.
