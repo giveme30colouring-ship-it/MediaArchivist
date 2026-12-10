@@ -1,25 +1,24 @@
-# Public release readiness
+# Public release readiness — v0.3.2
 
-## Verified in development
-- [x] Native Windows dashboard, browser login and responsive navigation.
-- [x] Shared Watch Later, poster/compact/list views, first-run setup guide and non-saving connection tests.
-- [x] Rich media details and verified Discover duplicate checks.
-- [x] Read-only browser role with server-side rejection of API writes.
-- [x] Browser integration suite passed 25 checks on isolated data, including 19 pages at 320, 390, 768 and 1440 px (390 px tested for viewport overflow).
-- [x] Application runs on the development PC; live Jellyfin/Sonarr/Radarr/qBittorrent refreshes observed.
-- [x] Home-screen manifest and icon endpoints; no offline library cache.
-- [x] Private source backup and setup/troubleshooting documentation.
+## Implemented / verified in development
+- Native desktop and 19-page responsive browser dashboard; isolated Edge integration suite passed 26 core checks, including administrator/read-only authorization, CSRF, media controls and cinema artwork.
+- First-run interactive configuration for new installations, connection tests, Watch Later, list/compact/poster views, tray hide.
+- Backdrops, actor images/profile links, similar titles and richer provider details.
+- Optional notifications while the page is open; secure-context and browser permission dependent.
+- Home-screen manifest and icons. No offline private library cache.
+- Seven-day sample logging started: five-minute process and connection samples with 14-day retention.
+- Sanitized screenshots and short WebM screenshot slideshow; private source and release documentation backed up.
+- Local Windows x64 installer compiled. Existing-machine upgrade validation is separate from a fresh-machine test.
 
-## Required before public beta
-- [ ] Clean install and upgrade on fresh Windows 10/11 machines, rollback and uninstall tests.
-- [ ] Native non-interactive Windows service with protected credential provisioning, service/desktop coordination, restart and shutdown tests.
-- [ ] Independent security review, reverse-proxy HTTPS verification, authorization abuse tests, dependency audit and secure update threat model.
-- [ ] Obtain a code-signing certificate and sign/timestamp installers; verify upgrade signature policy.
-- [ ] Actual Safari and Android browser tests, home-screen installation, accessibility and visual review.
-- [ ] Seven-day stability soak with RAM/CPU, refresh latency, error and recovery tracking; benchmark on representative hardware.
-- [ ] Real Sonarr/Radarr add and Jellyfin state mutation tests using a disposable library; Transmission and Deluge compatibility tests.
-- [ ] Further visual features: cinema backdrops, cast photographs and clickable credits, similar titles; improve first-run guide into a complete guided configuration wizard.
-- [ ] Notifications design, explicit consent, and delivery tests.
-- [ ] Review redistribution rights, attribution and third-party licence notices; select project licence with owner approval.
-- [ ] Prepare sanitized screenshots and demonstration video; verify no real URLs, account details or private titles are exposed.
-- [ ] Owner approval for public repository, issue tracker and release. Adapt update checks for public releases.
+## Release gates remaining
+- Complete UI-independent service architecture and secure pre-sign-in migration; see SERVICE-DESIGN.md.
+- Seven full days of observations for a single candidate build, including downtime/restarts, resource growth, network failures and recovery. Sample counts alone do not prove continuous uptime.
+- Fresh-machine clean install, upgrade/uninstall and rollback testing on supported Windows versions.
+- Full independent security review, dependency audit and HTTPS reverse proxy verification; actual iOS Safari/Android tests and home-screen installation.
+- Background push notifications (foreground browser alerts implemented only).
+- Obtain a trusted code-signing certificate and sign/timestamp installers; verify upgrade signature policy. SHA-256 verification alone is not code signing.
+- Live provider artwork/metadata verification, real add/mutation tests against a disposable library, Transmission and Deluge compatibility.
+- Final redistribution rights and notices review; owner approval for original-code licence and public distribution; see THIRD-PARTY-NOTICES.md.
+- Owner approval for public repository and issue tracker; adapt public release update flow.
+
+Keep the repository private until the release gates are satisfied.

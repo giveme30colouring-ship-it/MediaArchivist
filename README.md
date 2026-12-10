@@ -1,6 +1,6 @@
 # New Shit for Jellyfin
 
-**v0.3.1 — private development alpha**
+**v0.3.2 — private development alpha**
 
 One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clients, with a responsive private browser interface and the Archivist mascot.
 
@@ -9,10 +9,18 @@ One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clie
 - Library browsing, series grouping, watched/unwatched filters, favourites, Watch Later, quality history, calendar and upcoming media.
 - TMDB Discover with recommendation seeds, genres, rating/year filters and verified duplicate checks.
 - Read-only qBittorrent, Transmission and Deluge monitoring, transfer history, storage forecasts and service availability samples.
-- Browser interface with 19 pages, rich title details, requests, optional direct additions with confirmation, separate administrator and read-only passwords.
-- Poster, compact and list views, per-page preferences, first-run Archivist setup guide and connection tests.
+- Browser interface with 19 pages, cinema backdrops, cast photos/profile links, similar titles, rich details, requests, optional direct additions with confirmation, separate administrator and read-only passwords.
+- Poster, compact and list views, per-page preferences, interactive first-run Archivist configuration and connection tests.
 - Same-account encrypted configuration backup, Windows tray and after-sign-in startup, opt-in private GitHub update checks.
-- Home-screen manifest and icons; installability depends on browser and secure origin. No offline caching of private media.
+- Home-screen manifest and icons; installability depends on browser and secure origin. No offline caching of private media. Optional foreground browser notifications require a supported secure browser and permission.
+
+## Preview (synthetic data)
+
+![Overview](docs/overview.jpg)
+
+![Media details](docs/media-details.jpg)
+
+[Mobile preview](docs/mobile-torrents.jpg) · [Short screenshot demonstration (WebM)](docs/demo.webm)
 
 ## Installation
 

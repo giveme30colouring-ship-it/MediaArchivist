@@ -1,3 +1,9 @@
+## v0.3.2
+- Cinema backdrops, clickable cast portraits and similar titles in desktop/browser details, via scoped authenticated artwork routes.
+- Interactive first-run setup, optional foreground browser notifications, redirect protection and five-minute stability sampling.
+- Expanded isolated browser tests passed 26 core checks. Synthetic screenshots and WebM slideshow generated.
+- Release readiness, service architecture and preliminary third-party notices documented; public distribution remains gated.
+
 ## v0.3.1
 - Separate administrator and optional read-only browser passwords; all API writes rejected for reader sessions, settings changes revoke sessions.
 - Expanded isolated Edge tests (25 checks passed).

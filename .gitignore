@@ -36,3 +36,5 @@ discover-dismissed-*.json
 
 later-*.json
 setup-guide-seen.json
+
+soak-*.jsonl
