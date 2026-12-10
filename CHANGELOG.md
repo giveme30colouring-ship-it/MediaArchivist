@@ -1,3 +1,10 @@
+## v0.2.2
+- Overview action centre; Discover sorting, dismissed suggestions and verified-only filtering.
+- Authenticated browser Discover posters, bounded shared external poster cache and concurrent request deduplication.
+- Stream Arr inventory entries, debounce search and avoid redundant dashboard snapshots on purely local renders.
+- Paginate media requests, remove fulfilled requests after confirmed additions, track health transitions and reset stalled timers after monitoring gaps.
+- Isolated signed-in Edge tests passed; live library duplicate checks completed.
+
 ## v0.2.1.1
 - Include private repository prereleases in optional automatic update checks, with read-only token storage via DPAPI.
 - Verify installer size and SHA-256 against GitHub release metadata; require explicit approval before running unsigned installers.

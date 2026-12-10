@@ -31,3 +31,5 @@ interest-*.json
 *.log
 verified-updates/
 restore-backup-*/
+
+discover-dismissed-*.json
