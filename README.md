@@ -1,6 +1,8 @@
 # New Shit for Jellyfin
 
-**v0.3.3 — private development alpha**
+**v0.3.3 — early public beta / experimental preview**
+
+**Windows desktop + responsive browser dashboard.** Help shape the project: [volunteer for beta testing](../../issues/new/choose), report bugs or suggest features. AI-assisted development; independent and community-driven.
 
 One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clients, with a responsive private browser interface and the Archivist mascot.
 
@@ -24,7 +26,7 @@ One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clie
 
 ## Installation
 
-Download the Windows x64 installer from the private [releases](../../releases) page. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
+The [v0.3.3 prerelease](../../releases/tag/v0.3.3) contains an unsigned, self-contained Windows x64 installer. Verify its SHA-256 before running it: `9e9541a109b49a3acaabeb42e17ea4a2bd3c807afb07fb1ba1b0110308ae6120`. Do not disable Windows security protections. Use a disposable test environment first. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
 
 Browser access is optional. Set a unique administrator password and optionally a different read-only password. Bind to localhost or a private LAN IP assigned to the computer. Use a trusted private LAN/VPN; HTTP is not independently encrypted. Do not forward the port to the public internet. A trusted HTTPS reverse proxy may be configured using the optional HTTPS origin setting.
 
@@ -46,11 +48,11 @@ The integration test requires a recent Node runtime with WebSocket support and M
 - Browser unavailable: verify the selected private IP, port, password and LAN/VPN firewall scope. Do not use public port forwarding.
 - Read-only sign-in: browsing is allowed; all API POST changes and manual server refreshes are rejected. Use administrator access for management.
 - Missing metadata: details and artwork depend on provider data.
-- Update checks: private repository requires a fine-grained Contents: read token. Installer SHA-256 is verified; unsigned installation requires approval.
+- Update checks: this build was designed for a private repository. Public update behaviour has not yet been validated; use the release page rather than providing a GitHub token.
 
 ## Release status
 
-This remains a private alpha. See [release readiness](RELEASE-CHECKLIST.md) and [security notes](SECURITY.md). Pre-sign-in service hosting, signed installers, actual Safari/Android install testing and extended stability testing are not complete. Do not market this build as a production-ready public release.
+This is an experimental public preview, not a production-ready release. A clean Windows 10 x64 installation, all 18 native navigation pages, synthetic browser authentication and read-only enforcement, uninstall and reinstall have passed. Actual provider setup, older-version upgrades, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). No project-wide open-source licence has been selected; public visibility is not a licence to redistribute. Please do not post credentials, private library information or vulnerability details in public issues.
 
 ## Credits
 
