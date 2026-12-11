@@ -24,7 +24,7 @@ One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clie
 
 ![Media details](docs/media-details.jpg)
 
-[Mobile preview](docs/mobile-torrents.jpg) · [Short screenshot demonstration (WebM)](docs/demo.webm)
+[Mobile preview](docs/mobile-torrents.jpg) · [Short screenshot demonstration (WebM)](docs/demo.webm) · [Watch the public YouTube showcase](https://youtu.be/KfiLwi8L2Ok)
 
 ## Installation
 
