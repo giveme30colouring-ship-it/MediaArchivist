@@ -20,7 +20,7 @@
 - Background push notifications (foreground browser alerts implemented only).
 - Obtain a trusted code-signing certificate and sign/timestamp installers; verify upgrade signature policy. SHA-256 verification alone is not code signing.
 - Live provider artwork/metadata verification, real add/mutation tests against a disposable library, Transmission and Deluge compatibility.
-- Final redistribution rights and notices review; owner approval for original-code licence and public distribution; see THIRD-PARTY-NOTICES.md.
-- Owner approval for public repository and issue tracker; adapt public release update flow.
+- Final redistribution rights and notices review for artwork, marks, dependencies and installer. Owner approved MIT licensing for original code on 11 December 2026; see LICENSE, LICENSING.md and THIRD-PARTY-NOTICES.md.
+- Public repository and issue tracker are live; adapt public release update flow.
 
 The repository is public as an experimental preview. v0.3.5 is a published experimental prerelease, not a production-ready version. Keep future release candidates in draft until installation and migration tests have passed; production readiness remains gated.
