@@ -1,3 +1,8 @@
+## Unreleased — public update checks
+- Make manual update checks available without a GitHub account or token. Automatic checks require explicit opt-in, run independently of library refresh, and ignore draft releases.
+- Use public installer URLs, validate release metadata and SHA-256, retain explicit download and execution approval, and show read-only update status in the browser. Existing encrypted update tokens are never sent and can be removed by saving preferences.
+- Add isolated updater-policy and browser-status regression checks. Windows integration and public download/upgrade verification are still required; the published v0.3.5 installer is unchanged.
+
 ## Licensing — 11 December 2026
 - Original MediaArchivist application code, build/test scripts and documentation are now MIT-licensed with owner approval. Separate third-party and artwork rights are documented in LICENSING.md. Existing v0.3.5 binary is unchanged; future builds include the licence and notices.
 

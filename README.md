@@ -17,7 +17,7 @@ One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clie
 - Read-only qBittorrent, Transmission and Deluge monitoring, transfer history, storage forecasts and service availability samples.
 - Browser interface with 19 pages, cinema backdrops, cast photos/profile links, similar titles, rich details, requests, optional direct additions with confirmation, separate administrator and read-only passwords.
 - Poster, compact and list views, per-page preferences, interactive first-run Archivist configuration and connection tests.
-- Same-account encrypted configuration backup, optional close-to-tray and privacy-preserving desktop notifications, after-sign-in startup, shared stability summaries, opt-in private GitHub update checks.
+- Same-account encrypted configuration backup, optional close-to-tray and privacy-preserving desktop notifications, after-sign-in startup, shared stability summaries, opt-in GitHub update checks (v0.3.5 still uses the legacy private-repository flow).
 - Home-screen manifest and icons; installability depends on browser and secure origin. No offline caching of private media. Optional foreground browser notifications require a supported secure browser and permission.
 
 ## Preview (synthetic data)
@@ -41,6 +41,7 @@ Windows x64, .NET 8 SDK and Inno Setup 6:
 ```powershell
 powershell -File .\build.ps1
 node browser-selftest.cjs .\publish\MediaArchivist.exe
+dotnet run --project tests/UpdaterPolicy.Tests.csproj
 ```
 
 The integration test requires a recent Node runtime with WebSocket support and Microsoft Edge. It uses a synthetic library, isolated credentials, loopback and temporary browser profiles. The current test suite covers administrator and read-only login, unauthorized requests, CSRF, library controls, discovery, requests, simulated direct adds, monitoring, 19 responsive pages and Watch Later. It does not modify a real library.
@@ -52,7 +53,7 @@ The integration test requires a recent Node runtime with WebSocket support and M
 - Browser unavailable: verify the selected private IP, port, password and LAN/VPN firewall scope. Do not use public port forwarding.
 - Read-only sign-in: browsing is allowed; all API POST changes and manual server refreshes are rejected. Use administrator access for management.
 - Missing metadata: details and artwork depend on provider data.
-- Update checks: this build was designed for a private repository. Public update behaviour has not yet been validated; use the release page rather than providing a GitHub token.
+- Update checks: the published v0.3.5 build was designed for a private repository; use the release page rather than providing a GitHub token. The next source candidate adds public checks without credentials. In Windows Updates, choose Check for updates or explicitly enable automatic checks; saving preferences removes any retired update token from local preferences. Browser Updates displays status only. Direct public download and Windows install testing remain required before publishing a new installer.
 
 ## Release status
 
