@@ -1,0 +1,33 @@
+PASS non-loopback rejected before network; no credentials disclosed
+PASS short password refused before network
+PASS actual published CLI serves local labeled beta
+PASS response security headers
+PASS CSRF cookie flags
+PASS anonymous snapshot forbidden
+PASS wrong Host forbidden
+PASS wrong Origin forbidden
+PASS wrong CSRF forbidden
+PASS wrong password forbidden
+PASS correct login permitted
+PASS session cookie flags
+PASS actual authenticated beta dashboard UI
+PASS CSRF rotated on sign in
+PASS CSP nonce and text-only rendering
+PASS actual browser script parses
+PASS background snapshot populated
+PASS three local providers mapped
+PASS no credential, endpoint, profile, raw id or overview exposure
+PASS all mock provider requests used isolated auth
+PASS read-only route blocked: /api/library/state
+PASS read-only route blocked: /api/discover/commit-add
+PASS read-only route blocked: /api/library/refresh
+PASS read-only route blocked: /api/interest
+PASS mutations made no provider requests
+PASS unknown route fails closed
+PASS DELETE refused
+PASS sign out
+PASS session replay denied
+PASS clean shutdown and no secret in logs
+PASS redirect denied, unaffected providers retained
+PASS second process provider-only read requests
+PASS 32 / 32 checks; actual CLI with synthetic localhost HTTP providers; no browser render or live provider access.
