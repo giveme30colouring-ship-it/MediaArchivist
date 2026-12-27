@@ -6,7 +6,8 @@
 
 - **Windows x64:** the existing [v0.3.5 experimental prerelease](../../releases/tag/v0.3.5). It uses .NET 8, which is now out of support; the supported-runtime replacement is still being verified.
 - **Linux:** [0.3.6-beta.1 experimental local, read-only edition](../../tree/linux-v0.3.6-beta.1), with [tested package and checksums](https://mediaarchivist-beta.inspiringdeer8.chatgpt.site). Requires ASP.NET Core 10; localhost and disposable providers only. This is a separate limited beta, not feature parity with Windows.
-- **iPhone, Android and Chrome:** companion editions in development; native mobile and Chrome Web Store releases are not yet available.
+- **Chrome:** [0.1.0 experimental developer source beta](../../tree/chrome-v0.1.0-developer-beta). Offline tests passed; actual Chrome installation and popup testing remain unverified. No Chrome Web Store listing.
+- **iPhone and Android:** companion editions in development; native mobile releases are not yet available.
 
 The Linux source branch is not a stable Windows update or a GitHub release tag. Follow its own instructions and limitations.
 
