@@ -2,6 +2,14 @@
 
 **v0.3.5 — experimental public beta · MIT-licensed original code**
 
+## Beta editions
+
+- **Windows x64:** the existing [v0.3.5 experimental prerelease](../../releases/tag/v0.3.5). It uses .NET 8, which is now out of support; the supported-runtime replacement is still being verified.
+- **Linux:** [0.3.6-beta.1 experimental local, read-only edition](../../tree/linux-v0.3.6-beta.1), with [tested package and checksums](https://mediaarchivist-beta.inspiringdeer8.chatgpt.site). Requires ASP.NET Core 10; localhost and disposable providers only. This is a separate limited beta, not feature parity with Windows.
+- **iPhone, Android and Chrome:** companion editions in development; native mobile and Chrome Web Store releases are not yet available.
+
+The Linux source branch is not a stable Windows update or a GitHub release tag. Follow its own instructions and limitations.
+
 [MIT License](LICENSE) · [Licensing scope](LICENSING.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 MediaArchivist is the new name for the existing Jellyfin companion project. The rebrand retains the Archivist mascot and underlying configuration format. The v0.3.5 installer includes a startup-shortcut migration correction and passed clean-install and v0.3.3 upgrade verification on Windows 10 x64.
