@@ -4,7 +4,7 @@
 
 ## Beta editions
 
-- **Windows x64:** the existing [v0.3.5 experimental prerelease](../../releases/tag/v0.3.5). It uses .NET 8, which is now out of support; the supported-runtime replacement is still being verified.
+- **Windows x64:** the existing [v0.3.5 experimental prerelease](../../releases/tag/v0.3.5) uses .NET 8, now out of support. The new [0.3.6-beta.1 .NET 10 developer source beta](../../tree/windows-v0.3.6-beta.1-developer) passed isolated Windows 11 browser, security and QA-only clean-install/uninstall checks. Its production installer is not released; upgrade, signing and real-provider verification remain.
 - **Linux:** [0.3.6-beta.1 experimental local, read-only edition](../../tree/linux-v0.3.6-beta.1), with [tested package and checksums](https://mediaarchivist-beta.inspiringdeer8.chatgpt.site). Requires ASP.NET Core 10; localhost and disposable providers only. This is a separate limited beta, not feature parity with Windows.
 - **Chrome:** [0.1.0 experimental developer source beta](../../tree/chrome-v0.1.0-developer-beta). Offline tests passed; actual Chrome installation and popup testing remain unverified. No Chrome Web Store listing.
 - **iPhone and Android:** companion editions in development; native mobile releases are not yet available.
