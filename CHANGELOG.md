@@ -1,3 +1,13 @@
+# 0.3.6-beta.1 developer source beta (2026-12-27)
+
+- .NET 10 migration, Favourite-dialog fix, HTTP security hardening, prerelease exclusion in stable updater, neutral placeholder artwork. Source-only; no installer release.
+
+## v0.3.6 - staged beta candidate (not published)
+- Fix stale browser detail dialog, favourite/watch controls and ghost dialog reopening when a pending request completes after dismissal.
+- Scope browser state-change test to active dialog; prevent duplicate action while request pending.
+- Preserve v0.3.5 installer identity, app data storage and startup migration mechanism.
+- Candidate-only until independent release gate checks, Windows installer QA and authorization complete.
+
 ## v0.3.5 — installer migration correction
 - Preserve an existing after-sign-in startup shortcut across installer upgrades, including silent installations; create the renamed shortcut and remove the old one. Startup remains opt-in for new installations; disable it from the application settings if desired.
 - v0.3.4 remains an unpublished candidate; executable and four existing data files migrated successfully on ComTEST, but its startup shortcut migration failed. Retest v0.3.5 before publication.

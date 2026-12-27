@@ -1,61 +1,52 @@
-# MediaArchivist
+# MediaArchivist Windows 0.3.6-beta.1 — developer source beta
 
-**v0.3.5 — rebranded experimental beta source**
+**Experimental source-only beta.** This is the tested neutral-art .NET 10 Windows
+candidate. It is not a downloadable installer release or a stable update.
+The existing v0.3.5 GitHub prerelease uses an older unsupported runtime; do not
+use it for important or sensitive media libraries.
 
-MediaArchivist is the new name for the existing Jellyfin companion project. The rebrand retains the Archivist mascot and underlying configuration format. The v0.3.5 installer includes a startup-shortcut migration correction and is pending clean-install and upgrade verification; the previous v0.3.3 prerelease remains available under its original branding.
+This separate source snapshot migrates the Windows WPF/ASP.NET Core dashboard
+to .NET 10. It includes the Favourite-dialog race fix, web security improvements,
+a stable-release selector that excludes draft and prerelease metadata, and
+new geometric placeholder artwork replacing the excluded previous icons and
+service logos. All retained source/metadata in this candidate is for development.
 
-**Windows desktop + responsive browser dashboard.** Help shape the project: [volunteer for beta testing](../../issues/new/choose), report bugs or suggest features. AI-assisted development; independent and community-driven.
+## Verified scope
 
-One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clients, with a responsive private browser interface and the Archivist mascot.
+The exact neutral-art self-contained payload built using Microsoft .NET SDK
+10.0.405 and runtime 10.0.16. Windows 11 isolated synthetic browser integration
+passed 27/27 checks; HTTP security passed 9/9 and the updater's selector passed
+17/17 source checks. The separate, uniquely identified QA-only installer succeeded on Windows 11: all 27 installed payload hashes matched, the installed browser test passed 27/27, startup was opted out, and uninstall removed the isolated app, registry entries and shortcut. Existing production fingerprints were unchanged. The production-identity unsigned installer was built but not installed. Actual production-identity installation, upgrade/rollback, Windows 10 support and installer signing remain outstanding. The ongoing
+seven-day stability test uses a different, older isolated candidate; it does
+not establish stability of this edition. Live providers, physical phone
+browsers and independent security review remain unverified.
 
-## Features
+## Build locally for development
 
-- Library browsing, series grouping, watched/unwatched filters, favourites, Watch Later, quality history, calendar and upcoming media.
-- TMDB Discover with recommendation seeds, genres, rating/year filters and verified duplicate checks.
-- Read-only qBittorrent, Transmission and Deluge monitoring, transfer history, storage forecasts and service availability samples.
-- Browser interface with 19 pages, cinema backdrops, cast photos/profile links, similar titles, rich details, requests, optional direct additions with confirmation, separate administrator and read-only passwords.
-- Poster, compact and list views, per-page preferences, interactive first-run Archivist configuration and connection tests.
-- Same-account encrypted configuration backup, optional close-to-tray and privacy-preserving desktop notifications, after-sign-in startup, shared stability summaries, opt-in private GitHub update checks.
-- Home-screen manifest and icons; installability depends on browser and secure origin. No offline caching of private media. Optional foreground browser notifications require a supported secure browser and permission.
-
-## Preview (synthetic data)
-
-![Overview](docs/overview.jpg)
-
-![Media details](docs/media-details.jpg)
-
-[Mobile preview](docs/mobile-torrents.jpg) · [Short screenshot demonstration (WebM)](docs/demo.webm)
-
-## Installation
-
-Check [GitHub Releases](../../releases) for available builds. Until the new installer has been verified and published, the [v0.3.3 prerelease](../../releases/tag/v0.3.3) remains available under the former name and contains an unsigned, self-contained Windows x64 installer. Verify its SHA-256 before running it: `9e9541a109b49a3acaabeb42e17ea4a2bd3c807afb07fb1ba1b0110308ae6120`. Do not disable Windows security protections. Use a disposable test environment first. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
-
-Browser access is optional. Set a unique administrator password and optionally a different read-only password. Bind to localhost or a private LAN IP assigned to the computer. Use a trusted private LAN/VPN; HTTP is not independently encrypted. Do not forward the port to the public internet. A trusted HTTPS reverse proxy may be configured using the optional HTTPS origin setting.
-
-## Build and tests
-
-Windows x64, .NET 8 SDK and Inno Setup 6:
+Use an isolated supported Windows x64 development VM, .NET 10 SDK and Inno
+Setup 6 if building a local installer. The repository's build.ps1 is optional;
+if local execution policy prevents running scripts, do not disable it. Use the
+normal developer prompt and the ordinary .NET build entry point:
 
 ```powershell
-powershell -File .\build.ps1
+dotnet publish MediaArchivist.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
 node browser-selftest.cjs .\publish\MediaArchivist.exe
 ```
 
-The integration test requires a recent Node runtime with WebSocket support and Microsoft Edge. It uses a synthetic library, isolated credentials, loopback and temporary browser profiles. The current test suite covers administrator and read-only login, unauthorized requests, CSRF, library controls, discovery, requests, simulated direct adds, monitoring, 19 responsive pages and Watch Later. It does not modify a real library.
+This is a synthetic fixture check, not live server or installer validation.
+Do not install a production-identity candidate over an existing configuration
+or disable Windows security protections. Test only with disposable data and
+trusted local networks. Never forward the private dashboard port to the internet.
+For the supported runtime, see https://dotnet.microsoft.com/en-us/download/dotnet/10.0.
 
-## Troubleshooting
+## Licensing and current beta editions
 
-- Connection failed: verify the service URL, key, network and selected Jellyfin profile using Test connections and Server Health.
-- Discover empty: verify the TMDB read access token and duplicate-checking services. Existing/unverified titles may be hidden.
-- Browser unavailable: verify the selected private IP, port, password and LAN/VPN firewall scope. Do not use public port forwarding.
-- Read-only sign-in: browsing is allowed; all API POST changes and manual server refreshes are rejected. Use administrator access for management.
-- Missing metadata: details and artwork depend on provider data.
-- Update checks: this build was designed for a private repository. Public update behaviour has not yet been validated; use the release page rather than providing a GitHub token.
+The original code uses the existing MIT license. The old artwork/icons/service
+logos and promotional material are excluded, replaced by generated geometric
+placeholders. No third-party media, actual credentials or data are bundled.
+Service marks remain the owners' and API usage terms require separate review.
+See LICENSE, LICENSING.md, THIRD-PARTY-NOTICES.md and ARTWORK-NOTICE.md.
 
-## Release status
-
-This is an experimental public preview, not a production-ready release. The previous v0.3.3 build passed clean Windows 10 x64 installation, uninstall and reinstall. The v0.3.4 rebrand passed all 18 native navigation pages and the synthetic browser integration suite (19 pages at four viewport widths). A Windows 10 upgrade preserved the executable, uninstall identity and all four existing data files; the startup shortcut did not migrate. v0.3.5 corrects this issue and requires retesting. Actual provider setup, older-version upgrades, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). No project-wide open-source licence has been selected; public visibility is not a licence to redistribute. Please do not post credentials, private library information or vulnerability details in public issues.
-
-## Credits
-
-Independent project; not affiliated with Jellyfin, Sonarr, Radarr, IMDb, TVmaze or TMDB. TV data: TVmaze (CC BY-SA). This product uses the TMDB API but is not endorsed or certified by TMDB. Service icons sourced from https://github.com/homarr-labs/dashboard-icons; respective marks belong to their owners. Original Archivist artwork retained. Third-party licence and trademark review is required before public distribution.
+Other beta downloads and statuses: https://mediaarchivist-beta.inspiringdeer8.chatgpt.site/
+Feedback: https://github.com/giveme30colouring-ship-it/MediaArchivist/issues
+Never post passwords, API keys, personal media or exploit details in public issues.

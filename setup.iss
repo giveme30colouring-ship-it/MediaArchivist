@@ -1,15 +1,15 @@
 [Setup]
 SetupIconFile=MediaArchivist.ico
-AppName=MediaArchivist
+AppName=MediaArchivist Beta
 AppId=New Shit for Jellyfin
-AppVersion=0.3.5
+AppVersion=0.3.6-beta.1
 DefaultDirName={localappdata}\Programs\NewShit
 DefaultGroupName=MediaArchivist
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=installer
-OutputBaseFilename=MediaArchivist-Setup-v0.3.5
+OutputBaseFilename=MediaArchivist-Setup-v0.3.6-beta.1
 UninstallDisplayIcon={app}\MediaArchivist.exe
 AppMutex=Local\NewShitDesktop
 [InstallDelete]
