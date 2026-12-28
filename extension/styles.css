@@ -32,3 +32,5 @@ input::placeholder{color:#91869e}
 .safety strong{color:var(--text);font-size:12px}.safety p{margin:4px 0 0}
 footer{font-size:10px;color:var(--muted);margin-top:14px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.brand-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 12px}.brand-intro .intro{margin:0;flex:1}.mascot{width:64px;height:64px;object-fit:contain;flex:none;image-rendering:auto}
+header>div{min-width:0;flex:1} header h1{font-size:21px;letter-spacing:.015em;white-space:normal;overflow-wrap:normal;line-height:1.2}header img{flex:none;object-fit:contain}

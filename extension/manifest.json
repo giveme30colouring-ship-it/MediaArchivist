@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "MediaArchivist Companion",
+  "name": "Media Archivist Companion",
   "version": "0.1.0",
-  "version_name": "0.1.0 developer source beta",
-  "description": "Experimental developer companion: explicit quick links to your own MediaArchivist dashboard and calendar.",
+  "version_name": "0.1.0 developer source beta (original branding)",
+  "description": "Experimental developer companion: explicit quick links to your own Media Archivist dashboard and calendar.",
   "minimum_chrome_version": "102",
   "permissions": [
     "storage"
@@ -15,7 +15,7 @@
     "128": "icons/128.png"
   },
   "action": {
-    "default_title": "MediaArchivist Companion",
+    "default_title": "Media Archivist Companion",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/16.png",

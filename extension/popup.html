@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MediaArchivist Companion</title>
+<title>Media Archivist Companion</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
   <header>
     <img src="icons/128.png" width="44" height="44" alt="">
-    <div><p class="eyebrow">DEVELOPER SOURCE · BETA</p><h1>MediaArchivist</h1></div>
+    <div><p class="eyebrow">DEVELOPER SOURCE · BETA</p><h1>Media Archivist</h1></div>
   </header>
-  <p class="intro">Your own media server, one click away.</p>
+  <div class="brand-intro"><p class="intro">Your own media server, one click away.</p><img class="mascot" src="artwork/Archivist.png" width="64" height="64" alt=""></div>
   <section class="launch" aria-labelledby="launch-heading">
     <div class="heading-row"><h2 id="launch-heading">Quick access</h2><span id="configured-label" class="badge">Not configured</span></div>
     <p id="saved-origin" class="origin">No server saved</p>
@@ -23,9 +23,9 @@
   <section class="settings" aria-labelledby="settings-heading">
     <h2 id="settings-heading">Your server</h2>
     <form id="setup" novalidate>
-      <label for="server">MediaArchivist server address</label>
+      <label for="server">Media Archivist server address</label>
       <input id="server" name="server" type="url" inputmode="url" placeholder="https://media.example.local" autocomplete="off" spellcheck="false" aria-describedby="server-help">
-      <p id="server-help" class="hint">Use the server root address, including its port if needed. The default MediaArchivist port is 8097. HTTPS is recommended.</p>
+      <p id="server-help" class="hint">Use the server root address, including its port if needed. The default Media Archivist port is 8097. HTTPS is recommended.</p>
       <label id="http-confirm-row" class="check" hidden><input id="http-confirm" type="checkbox"> <span>I understand this is unencrypted HTTP on my own trusted private network.</span></label>
       <div class="buttons">
         <button id="save" class="save" type="submit">Save server</button>
@@ -38,7 +38,7 @@
     <strong>Private by design</strong>
     <p>The companion only saves your chosen address in this browser. Sign in on the server itself. No API keys, passwords, media data, analytics or background requests. Keep your server on a trusted LAN/VPN or properly configured HTTPS connection; never expose its plain HTTP port to the internet.</p>
   </aside>
-  <footer>MediaArchivist Chrome companion · v0.1.0 developer source beta</footer>
+  <footer>Media Archivist Chrome companion · v0.1.0 developer source beta</footer>
 </main>
 <script type="module" src="popup.mjs"></script>
 </body>
