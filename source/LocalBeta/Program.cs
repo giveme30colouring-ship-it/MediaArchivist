@@ -10,7 +10,7 @@ using System.Globalization;
 
 if(!OperatingSystem.IsLinux() || args.Length!=1 || args[0]!="--serve-local")
 {
-    Console.Error.WriteLine("MediaArchivist Linux read-only beta: run with --serve-local on Linux. See README.");
+    Console.Error.WriteLine("Media Archivist Linux read-only beta: run with --serve-local on Linux. See README.");
     return 2;
 }
 static string Required(string name) => Environment.GetEnvironmentVariable("MEDIAARCHIVIST_"+name)
@@ -62,6 +62,9 @@ b.Services.Configure<FormOptions>(o=>{o.ValueCountLimit=2;o.ValueLengthLimit=300
 await using var app=b.Build();
 string origin="http://127.0.0.1:"+port.ToString(CultureInfo.InvariantCulture);
 const string sessionName="mediaarchivist_linux_session", csrfName="mediaarchivist_linux_csrf";
+var artworkNames=new[]{"Archivist.png","Archivist-Busy.png","Archivist-Happy.png","Archivist-Relaxed.png","Archivist-Searching.png","Archivist-Warning.png","MediaArchivist.ico"};
+var artwork=artworkNames.ToDictionary(n=>"/assets/"+n,n=>Path.Combine(AppContext.BaseDirectory,"assets",n),StringComparer.Ordinal);
+if(artwork.Values.Any(p=>!File.Exists(p))){Console.Error.WriteLine("Bundled artwork missing; extract the complete beta package.");return 2;}
 var csrfTokens=new ConcurrentDictionary<string,DateTimeOffset>(StringComparer.Ordinal);
 var sessions=new ConcurrentDictionary<string,DateTimeOffset>(StringComparer.Ordinal);
 object authLock=new(),tokenLock=new();int attempts=0; DateTimeOffset resets=DateTimeOffset.MinValue;
@@ -77,13 +80,13 @@ string Csrf(HttpContext c) {
     }
 }
 string Page(string body,string nonce)=>"""
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediaArchivist Linux · Read-only beta</title><style>
-*{box-sizing:border-box}body{margin:0;color:#eeeaf5;background:#15121e;font:16px system-ui;line-height:1.5}header,main{max-width:1100px;margin:auto;padding:20px}header{border-bottom:1px solid #544667}h1{color:#c6afff;font-size:clamp(24px,5vw,34px);margin:0}small{color:#d2c3eb}form{margin:0}input,button{font:inherit;color:inherit;border:1px solid #75618e;border-radius:8px;padding:10px;background:#332843}button{cursor:pointer}label{display:block;margin:10px 0}.card{border:1px solid #493a61;background:#211a30;border-radius:10px;padding:16px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.title{font-weight:650}.row{border-top:1px solid #493a61;padding:10px 0;overflow-wrap:anywhere}#status{color:#ffdb90}h2{margin-top:0}#search{width:100%}p{overflow-wrap:anywhere}
-</style></head><body><header><h1>MediaArchivist Linux</h1><small>EXPERIMENTAL · READ-ONLY BETA · 0.3.6-beta.1 · LOCALHOST ONLY</small></header><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Media Archivist Linux · Read-only beta</title><link rel="icon" type="image/x-icon" href="/assets/MediaArchivist.ico"><style>
+*{box-sizing:border-box}body{margin:0;color:#eeeaf5;background:#15121e;font:16px system-ui;line-height:1.5}header,main{max-width:1100px;margin:auto;padding:20px}header{border-bottom:1px solid #544667;display:flex;gap:12px;align-items:center}header img{flex:none;object-fit:contain}header div{min-width:0}h1{color:#c6afff;font-size:clamp(19px,3.1vw,34px);margin:0;white-space:nowrap}.state{display:flex;align-items:center;gap:12px}.state img{flex:none;object-fit:contain}small{color:#d2c3eb}form{margin:0}input,button{font:inherit;color:inherit;border:1px solid #75618e;border-radius:8px;padding:10px;background:#332843}button{cursor:pointer}label{display:block;margin:10px 0}.card{border:1px solid #493a61;background:#211a30;border-radius:10px;padding:16px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.title{font-weight:650}.row{border-top:1px solid #493a61;padding:10px 0;overflow-wrap:anywhere}#status{color:#ffdb90}h2{margin-top:0}#search{width:100%}p{overflow-wrap:anywhere}
+</style></head><body><header><img src="/assets/Archivist.png" alt="Media Archivist mascot" width="58" height="58"><div><h1>Media Archivist</h1><small>LINUX · READ-ONLY BETA · 0.3.6-beta.2 · LOCALHOST ONLY</small></div></header><main>
 """+body+"</main></body></html>";
 string Login(string token)=>Page("<section class='card'><h2>Sign in</h2><p>Use the dashboard password set when you started this local beta.</p><form method='post' action='/login'><input type='hidden' name='csrf' value='"+token+"'><label>Password<br><input name='password' type='password' minlength='16' maxlength='256' required autocomplete='current-password'></label><button>Sign in</button></form></section>","");
 string Dashboard(string token,string nonce)=>Page("""
-<section class="card"><p>This early Linux edition reads Jellyfin, Sonarr and Radarr on the same computer. It never modifies media, downloads or settings. It is not the full Windows app.</p><p id="status">Loading local snapshot…</p><form action="/logout" method="post"><input type="hidden" name="csrf" value="
+<section class="card"><p>This early Linux edition reads Jellyfin, Sonarr and Radarr on the same computer. It never modifies media, downloads or settings. It is not the full Windows app.</p><div class="state"><img id="stateMascot" src="/assets/Archivist-Searching.png" width="44" height="44" alt=""><p id="status" role="status">Loading local snapshot…</p></div><form action="/logout" method="post"><input type="hidden" name="csrf" value="
 """+token+"""
 "><button>Sign out</button></form></section><div id="stats" class="grid"></div><section class="card"><label for="search">Filter titles</label><input id="search" type="search" placeholder="Search local dashboard titles"></section><div id="data"></div>
 <script nonce="
@@ -93,8 +96,13 @@ string Dashboard(string token,string nonce)=>Page("""
 const $=id=>document.getElementById(id);
 let current=null;
 function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text; if(cls)n.className=cls;return n;}
+function mascot(state){
+ const allowed={busy:"Busy",happy:"Happy",relaxed:"Relaxed",searching:"Searching",warning:"Warning"};
+ $("stateMascot").src="/assets/Archivist-"+allowed[state]+".png";
+}
 function draw(){
   if(!current)return;
+  mascot(current.failures.length||current.refreshWarning?"warning":current.generation===0?"searching":current.counts.library?"happy":"relaxed");
   const q=$("search").value.toLowerCase();
   $("status").textContent="Snapshot "+current.generation+" • "+(current.generation===0?"Still connecting":new Date(current.observedAt).toLocaleString())+(current.failures.length?" • Last-known data: "+current.failures.map(x=>x.provider+" "+x.problem).join(", "):"")+(current.refreshWarning?" • "+current.refreshWarning:"");
   $("stats").replaceChildren();
@@ -109,8 +117,9 @@ function draw(){
   }
 }
 async function refresh(){
+ mascot("busy");
  try{const r=await fetch("/api/snapshot",{cache:"no-store"});if(r.status===401){location.reload();return;} if(!r.ok)throw Error();current=await r.json();draw();}
- catch{$("status").textContent="Could not reach local dashboard. Check the terminal.";}
+ catch{mascot("warning");$("status").textContent="Could not reach local dashboard. Check the terminal.";}
 }
 $("search").addEventListener("input",draw);refresh();setInterval(refresh,30000);
 </script>
@@ -120,8 +129,12 @@ app.Run(async c=>{
     headers.CacheControl="no-store";headers.XContentTypeOptions="nosniff";headers.XFrameOptions="DENY";
     headers["Referrer-Policy"]="no-referrer";
     headers["Permissions-Policy"]="camera=(), microphone=(), geolocation=(), payment=()";
-    headers.ContentSecurityPolicy="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-"+nonce+"'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+    headers.ContentSecurityPolicy="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-"+nonce+"'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
     if(!Equals(c.Connection.RemoteIpAddress,IPAddress.Loopback)||req.Host.Value!=new Uri(origin).Authority){await Reply(c,403,"Literal localhost only");return;}
+    if(HttpMethods.IsGet(req.Method)&&artwork.TryGetValue(path,out var artPath)){
+        c.Response.ContentType=path.EndsWith(".ico",StringComparison.Ordinal)?"image/x-icon":"image/png";
+        await c.Response.SendFileAsync(artPath);return;
+    }
     bool authorized=req.Cookies.TryGetValue(sessionName,out var sid)&&sessions.TryGetValue(sid,out var until)&&until>DateTimeOffset.UtcNow;
     if(HttpMethods.IsPost(req.Method)){
         if(path!="/login"&&!authorized){await Reply(c,401,"Authentication required");return;}
@@ -162,7 +175,7 @@ await app.StartAsync();
 try {
     var addresses=app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses;
     if(addresses.Count!=1||addresses.Single()!=origin){Console.Error.WriteLine("Unexpected bind refused");return 2;}
-    Console.WriteLine("MediaArchivist Linux read-only beta: "+origin+"/ (localhost only; no remote access).");
+    Console.WriteLine("Media Archivist Linux read-only beta: "+origin+"/ (localhost only; no remote access).");
     var refresh=RefreshLoop();
     try{await app.WaitForShutdownAsync();}finally{stop.Cancel();await refresh;}
 }finally{await app.StopAsync();}

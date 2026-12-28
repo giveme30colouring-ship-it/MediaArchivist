@@ -1,0 +1,48 @@
+{
+  "source": "https://github.com/giveme30colouring-ship-it/MediaArchivist/tree/63441eec522f5d58ec3d51c9dc4e4a91c2bf4005",
+  "scope": "Original seven first-party app artwork files only; owner approved distribution with Media Archivist on 28 December 2026. No MIT relicensing or third-party logos.",
+  "assets": [
+    {
+      "name": "Archivist-Busy.png",
+      "sha256": "931fe145d501d3c832a2ab0c05456f896b0036d06ae66a2617bfe582a1ce8783",
+      "gitBlob": "b65ae0c52d728e9b049a3afeb50971dd5f5639bf",
+      "bytes": 21861
+    },
+    {
+      "name": "Archivist-Happy.png",
+      "sha256": "e283c5b7d331ee33acad192d884aa9dbaadc4b1bcbc905e6ef7139fbfba894da",
+      "gitBlob": "9bd9c7bc991590f8d3fc830e1bb4291ae1881aeb",
+      "bytes": 18331
+    },
+    {
+      "name": "Archivist-Relaxed.png",
+      "sha256": "a5c386833954d994da7329074700ad053c544b13bd61a05bb431843efe79a7f1",
+      "gitBlob": "f7f181a206c7c08f597f98ab796ffdfa45162a4e",
+      "bytes": 21375
+    },
+    {
+      "name": "Archivist-Searching.png",
+      "sha256": "9d8fa4db0bdc776f64f863ac683fea8576f9745911ac371b96f82095f837079b",
+      "gitBlob": "f1ee7bb4bf4172f08bcb79958a59e55e36ed3cdc",
+      "bytes": 21945
+    },
+    {
+      "name": "Archivist-Warning.png",
+      "sha256": "cc8cc80848e02f4f15f013ee3f29176e2d65b074a5f54b918b53f99fc9ef8600",
+      "gitBlob": "fefd127d85dac83a87ec6ec52203e8eca04fce6f",
+      "bytes": 19912
+    },
+    {
+      "name": "Archivist.png",
+      "sha256": "45befae8b69896a0057ec325b2bb3c000b04000767eb3e8c22bdd1cbf26f1bda",
+      "gitBlob": "4806a1e1645273053a24bd9c87140c30193fc1e7",
+      "bytes": 2439
+    },
+    {
+      "name": "MediaArchivist.ico",
+      "sha256": "ec1b57a97aa6345409541c4da7d120f4f4b79a917745b2ef37f87f9f87a122e8",
+      "gitBlob": "5ffa33ca58e60c550fe16062d3f2d7530ee4010d",
+      "bytes": 160016
+    }
+  ]
+}

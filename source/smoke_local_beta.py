@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Starts the exact built local-beta CLI and synthetic localhost providers. Never uses live data."""
-import collections, http.server, json, os, re, secrets, signal, socket, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
+import hashlib, collections, http.server, json, os, re, secrets, signal, socket, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 password=secrets.token_hex(24)
 keys={k:secrets.token_hex(16) for k in ("Jellyfin","Sonarr","Radarr")}
@@ -83,6 +83,12 @@ try:
     else: raise AssertionError("server did not start")
     check("READ-ONLY BETA" in body and "Sign in" in body,"actual published CLI serves local labeled beta")
     check(h.get("Cache-Control")=="no-store" and h.get("X-Content-Type-Options")=="nosniff" and "frame-ancestors 'none'" in h.get("Content-Security-Policy") and h.get("Server") is None,"response security headers")
+    check("<h1>Media Archivist</h1>" in body and "0.3.6-beta.2" in body and "img-src 'self'" in h.get("Content-Security-Policy"),"spaced visible title and self-only image policy")
+    provenance=json.loads((Path(__file__).resolve().parent.parent/"ARTWORK-PROVENANCE.json").read_text())
+    for image in provenance["assets"]:
+        with client.open(origin+"/assets/"+image["name"],timeout=5) as r:
+            check(hashlib.sha256(r.read()).hexdigest()==image["sha256"] and r.headers.get("Content-Type") in ("image/png","image/x-icon"),"exact approved original: "+image["name"])
+    check(request("/assets/unknown.png")[0]==401 and request("/assets/Archivist.png",{"Host":"example.invalid"})[0]==403,"artwork whitelist and literal Host guard")
     tok=csrf(body);c,raw=cookie(h)
     check("httponly" in raw.lower() and "samesite=strict" in raw.lower(),"CSRF cookie flags")
     check(request("/api/snapshot")[0]==401,"anonymous snapshot forbidden")
@@ -114,6 +120,33 @@ try:
     check(d["counts"]=={"library":1,"favourites":1,"upcoming":2,"downloads":2} and not d["failures"],"three local providers mapped")
     check("Synthetic <script>alert(1)</script> movie" in raw and all(v not in raw for v in [password,*keys.values(),"127.0.0.1","fixture-not-rendered","synthetic-id","fixture-id"]),"no credential, endpoint, profile, raw id or overview exposure")
     check(all(x[2] for x in calls) and {x[0] for x in calls}==set(keys),"all mock provider requests used isolated auth")
+    if os.environ.get("MEDIA_ARCHIVIST_BROWSER_QA")=="1":
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path="/usr/bin/chromium",headless=True,chromium_sandbox=True,args=["--disable-background-networking"])
+            try:
+                for width in (320,390,768,1440):
+                    context=browser.new_context(viewport={"width":width,"height":900})
+                    attempted=[]; errors=[]
+                    def route(r):
+                        if urllib.parse.urlsplit(r.request.url).netloc!=urllib.parse.urlsplit(origin).netloc:
+                            attempted.append(r.request.url);r.abort()
+                        else:r.continue_()
+                    context.route("**/*",route)
+                    context.add_cookies([{"name":session.split("=",1)[0],"value":session.split("=",1)[1],"url":origin}])
+                    page=context.new_page()
+                    page.on("pageerror",lambda e:errors.append(str(e)))
+                    page.goto(origin,wait_until="networkidle")
+                    page.locator("#stats .card").first.wait_for()
+                    check(page.locator("h1").inner_text()=="Media Archivist" and page.evaluate("document.documentElement.scrollWidth<=innerWidth") and page.locator("header h1").evaluate("(e)=>e.scrollWidth<=e.clientWidth"),"real Chromium spaced title, no horizontal overflow: "+str(width))
+                    page.locator("#stateMascot").evaluate("(e)=>e.decode()")
+                    page.locator("header img").evaluate("(e)=>e.decode()")
+                    check(page.locator("#stateMascot").get_attribute("src")=="/assets/Archivist-Happy.png" and page.locator("header img").get_attribute("src")=="/assets/Archivist.png","real Chromium exact original mascot state: "+str(width))
+                    page.locator("#search").fill("NO MATCH FIXTURE")
+                    check(page.get_by_text("No matching entries.").count()==5,"actual title filter: "+str(width))
+                    check(not attempted and not errors,"zero external page attempts or JS errors: "+str(width))
+                    context.close()
+            finally:browser.close()
     before=len(calls)
     for path in ["/api/library/state","/api/discover/commit-add","/api/library/refresh","/api/interest"]:
         check(request(path,{"Cookie":cookies,"Origin":origin},{"csrf":tok})[0]==403,"read-only route blocked: "+path)
@@ -148,4 +181,4 @@ finally:
         try:proc.communicate(timeout=10)
         except subprocess.TimeoutExpired:proc.kill();proc.communicate()
     server.shutdown()
-print("PASS",len(checks),"/",len(checks),"checks; actual CLI with synthetic localhost HTTP providers; no browser render or live provider access.")
+print("PASS",len(checks),"/",len(checks),"checks; actual CLI with synthetic localhost HTTP providers; no live provider access; browser render only when MEDIA_ARCHIVIST_BROWSER_QA=1.")

@@ -1,11 +1,11 @@
-# MediaArchivist Linux — experimental local read-only beta 0.3.6-beta.1
+# Media Archivist Linux — experimental local read-only beta 0.3.6-beta.2
 
 This separately packaged Linux technical beta is for testers, not a production
 release or a replacement for the Windows desktop edition. It serves a responsive
 read-only dashboard on literal localhost with a password. It reads Jellyfin,
 Sonarr and Radarr on the same Linux host, showing a limited recent library,
 favourites, upcoming/missing media and transfer queue. It never writes to
-providers, never fetches artwork or external links, and never exposes a LAN
+providers, never fetches provider artwork or external links; serves only the approved bundled local app artwork, and never exposes a LAN
 listener. No mobile, native desktop, installer, background service, updater,
 persistent indexing, Watch Later, Discover, torrent integration or multi-user
 features are included. Windows releases and data are independent.
@@ -71,14 +71,14 @@ It is not a security-reviewed production service.
 
 ## Verification and limitations
 
-The exact final build passed 32/32 automated integration checks using only
+The exact final build passed 41/41 automated integration checks in each of three independent runs (123 checks total), using only
 synthetic local Jellyfin/Sonarr/Radarr HTTP providers. Checks include actual
 CLI startup, configuration refusal before network access, sign-in, session
 and CSRF controls, security headers, provider snapshot projection, secret
 and endpoint omission, mutation refusal, redirect denial, graceful shutdown
-and browser-script syntax. No real browser render, production provider,
+browser-script syntax, exact approved artwork hashes, local-only image policy and literal-localhost asset routing. No real browser render, production provider,
 ARM64, third-party security assessment, long endurance test or production
-installation is claimed. No Windows release or seven-day test changed.
+installation is claimed. No Windows release or seven-day test changed. Browser test is optional via MEDIA_ARCHIVIST_BROWSER_QA=1; the available cloud browser wrapper lacked its actual Chromium executable, so this optional check is not claimed.
 
 Reproduce with the ASP.NET Core/.NET 10 SDK, Python 3 and Node.js available.
 The source builds without external NuGet packages:
@@ -91,13 +91,9 @@ python3 source/smoke_local_beta.py "$(command -v dotnet)" "$PWD/local-publish/Me
 
 ## License
 
-Original upstream application source MIT (see LICENSE and
-UPSTREAM-LICENSING.md). The original mascot, app icon, provider logos,
-promotional assets, third-party service data and runtime are excluded from
-this distribution. This edition's dashboard UI is newly authored using text and
-CSS only; independent project, no affiliation with Jellyfin, Sonarr or Radarr.
-No TMDB/TVmaze integration, third-party artwork, or external NuGet packages.
-See UPSTREAM-THIRD-PARTY-NOTICES.md for the upstream scope.
+Original upstream application source MIT (see LICENSE and UPSTREAM-LICENSING.md). The seven original mascot/icon assets are separately authorized for distribution with this app, not MIT licensed; see ARTWORK-NOTICE.md and ARTWORK-PROVENANCE.json. Third-party service logos, provider data, external artwork and runtime are excluded. No TMDB/TVmaze integration, third-party artwork or external NuGet packages.
+
+This edition is an independent, limited Linux read-only dashboard, not the full Windows application or its 100-improvement feature set.
 
 Source provenance: adapted from the verified Stage 5 Linux QA source archive
 SHA256 22d6e68858cf998aeb889c60ed3d313eace571bde1e8eade8c71de91717cbb16
