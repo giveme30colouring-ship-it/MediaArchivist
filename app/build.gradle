@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.mediaarchivist.companion'
+ compileSdk 35
+ defaultConfig { applicationId 'com.mediaarchivist.companion'; minSdk 23; targetSdk 35; versionCode 2; versionName '0.1.1-developer-beta' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

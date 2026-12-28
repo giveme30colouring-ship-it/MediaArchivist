@@ -1,61 +1,11 @@
-# MediaArchivist
+# Media Archivist native Android companion — developer beta
 
-**v0.3.5 — rebranded experimental beta source**
+Generic Android companion source for opening a user-configured existing Media Archivist dashboard in the user's chosen web browser. No baked home server address, private media or credentials. No internet permission, WebView, analytics, telemetry, saved server address or separate media library. The browser manages authentication and history. Same internal package com.mediaarchivist.companion as the private prototype; a different signer cannot update a private APK. Do not install over a private signed version or uninstall it for testing.
 
-MediaArchivist is the new name for the existing Jellyfin companion project. The rebrand retains the Archivist mascot and underlying configuration format. The v0.3.5 installer includes a startup-shortcut migration correction and is pending clean-install and upgrade verification; the previous v0.3.3 prerelease remains available under its original branding.
+## Build requirements
 
-**Windows desktop + responsive browser dashboard.** Help shape the project: [volunteer for beta testing](../../issues/new/choose), report bugs or suggest features. AI-assisted development; independent and community-driven.
+JDK 17, Android SDK Platform 35 and Build Tools, Gradle/Android Gradle Plugin (see build files). Android min API 23; target 35. With the approved toolchain installed, use Gradle assembleDebug or a controlled local unsigned build, and use appropriate developer signing only for a separate test device. Signing keys and signed private APKs are intentionally excluded from public source.
 
-One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clients, with a responsive private browser interface and the Archivist mascot.
+The companion validates the exact address, confirms the address in a dialog and then launches an external browser. HTTPS recommended. Explicit RFC1918 local IPv4 HTTP only on your own trusted Wi-Fi with explicit warning. Do not expose or port-forward your home server, enter reused passwords over unencrypted HTTP or bypass browser certificate checks.
 
-## Features
-
-- Library browsing, series grouping, watched/unwatched filters, favourites, Watch Later, quality history, calendar and upcoming media.
-- TMDB Discover with recommendation seeds, genres, rating/year filters and verified duplicate checks.
-- Read-only qBittorrent, Transmission and Deluge monitoring, transfer history, storage forecasts and service availability samples.
-- Browser interface with 19 pages, cinema backdrops, cast photos/profile links, similar titles, rich details, requests, optional direct additions with confirmation, separate administrator and read-only passwords.
-- Poster, compact and list views, per-page preferences, interactive first-run Archivist configuration and connection tests.
-- Same-account encrypted configuration backup, optional close-to-tray and privacy-preserving desktop notifications, after-sign-in startup, shared stability summaries, opt-in private GitHub update checks.
-- Home-screen manifest and icons; installability depends on browser and secure origin. No offline caching of private media. Optional foreground browser notifications require a supported secure browser and permission.
-
-## Preview (synthetic data)
-
-![Overview](docs/overview.jpg)
-
-![Media details](docs/media-details.jpg)
-
-[Mobile preview](docs/mobile-torrents.jpg) · [Short screenshot demonstration (WebM)](docs/demo.webm)
-
-## Installation
-
-Check [GitHub Releases](../../releases) for available builds. Until the new installer has been verified and published, the [v0.3.3 prerelease](../../releases/tag/v0.3.3) remains available under the former name and contains an unsigned, self-contained Windows x64 installer. Verify its SHA-256 before running it: `9e9541a109b49a3acaabeb42e17ea4a2bd3c807afb07fb1ba1b0110308ae6120`. Do not disable Windows security protections. Use a disposable test environment first. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
-
-Browser access is optional. Set a unique administrator password and optionally a different read-only password. Bind to localhost or a private LAN IP assigned to the computer. Use a trusted private LAN/VPN; HTTP is not independently encrypted. Do not forward the port to the public internet. A trusted HTTPS reverse proxy may be configured using the optional HTTPS origin setting.
-
-## Build and tests
-
-Windows x64, .NET 8 SDK and Inno Setup 6:
-
-```powershell
-powershell -File .\build.ps1
-node browser-selftest.cjs .\publish\MediaArchivist.exe
-```
-
-The integration test requires a recent Node runtime with WebSocket support and Microsoft Edge. It uses a synthetic library, isolated credentials, loopback and temporary browser profiles. The current test suite covers administrator and read-only login, unauthorized requests, CSRF, library controls, discovery, requests, simulated direct adds, monitoring, 19 responsive pages and Watch Later. It does not modify a real library.
-
-## Troubleshooting
-
-- Connection failed: verify the service URL, key, network and selected Jellyfin profile using Test connections and Server Health.
-- Discover empty: verify the TMDB read access token and duplicate-checking services. Existing/unverified titles may be hidden.
-- Browser unavailable: verify the selected private IP, port, password and LAN/VPN firewall scope. Do not use public port forwarding.
-- Read-only sign-in: browsing is allowed; all API POST changes and manual server refreshes are rejected. Use administrator access for management.
-- Missing metadata: details and artwork depend on provider data.
-- Update checks: this build was designed for a private repository. Public update behaviour has not yet been validated; use the release page rather than providing a GitHub token.
-
-## Release status
-
-This is an experimental public preview, not a production-ready release. The previous v0.3.3 build passed clean Windows 10 x64 installation, uninstall and reinstall. The v0.3.4 rebrand passed all 18 native navigation pages and the synthetic browser integration suite (19 pages at four viewport widths). A Windows 10 upgrade preserved the executable, uninstall identity and all four existing data files; the startup shortcut did not migrate. v0.3.5 corrects this issue and requires retesting. Actual provider setup, older-version upgrades, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). No project-wide open-source licence has been selected; public visibility is not a licence to redistribute. Please do not post credentials, private library information or vulnerability details in public issues.
-
-## Credits
-
-Independent project; not affiliated with Jellyfin, Sonarr, Radarr, IMDb, TVmaze or TMDB. TV data: TVmaze (CC BY-SA). This product uses the TMDB API but is not endorsed or certified by TMDB. Service icons sourced from https://github.com/homarr-labs/dashboard-icons; respective marks belong to their owners. Original Archivist artwork retained. Third-party licence and trademark review is required before public distribution.
+The six original mascot poses are included byte-identically in Android drawable-nodpi and the application icon is the original ICO's embedded 256px PNG byte-identically. Visible brand is Media Archivist (with space). This is a developer-source branch, not a Store/Play listing, release tag, signed updater-facing APK or verified iPhone native app. See ARTWORK-NOTICE.md for separate art rights.
