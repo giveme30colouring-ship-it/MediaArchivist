@@ -1,10 +1,14 @@
 # MediaArchivist
 
-**v0.3.5 — experimental public beta · MIT-licensed original code**
+**Latest Windows beta: v0.3.6-beta.2 · experimental pre-release · MIT-licensed original code**
+
+[Download the latest Windows x64 portable beta](https://github.com/giveme30colouring-ship-it/MediaArchivist/releases/download/v0.3.6-beta.2/Media-Archivist-0.3.6-beta.2-windows-x64-portable.zip) · [Release notes and SHA-256](https://github.com/giveme30colouring-ship-it/MediaArchivist/releases/tag/v0.3.6-beta.2)
+
+The portable beta is unsigned and self-contained (.NET 10). It is not an installer, Store release or production-ready build.
 
 ## Beta editions
 
-- **Windows x64:** the existing [v0.3.5 experimental prerelease](../../releases/tag/v0.3.5) uses .NET 8, now out of support. The new [0.3.6-beta.1 .NET 10 developer source beta](../../tree/windows-v0.3.6-beta.1-developer) passed isolated Windows 11 browser, security and QA-only clean-install/uninstall checks. Its production installer is not released; upgrade, signing and real-provider verification remain.
+- **Windows x64:** [v0.3.6-beta.2 optimized portable pre-release](https://github.com/giveme30colouring-ship-it/MediaArchivist/releases/tag/v0.3.6-beta.2) includes the refreshed original mascot, optional animation and more efficient navigation. [Exact optimized source](../../tree/windows-v0.3.6-beta.2-optimized). [v0.3.5](../../releases/tag/v0.3.5) is the older unsigned installer, not the latest beta. Signing, installation/upgrade and real-provider verification for the new portable edition remain incomplete.
 - **Linux:** [0.3.6-beta.1 experimental local, read-only edition](../../tree/linux-v0.3.6-beta.1), with [tested package and checksums](https://mediaarchivist-beta.inspiringdeer8.chatgpt.site). Requires ASP.NET Core 10; localhost and disposable providers only. This is a separate limited beta, not feature parity with Windows.
 - **Chrome:** [0.1.0 experimental developer source beta](../../tree/chrome-v0.1.0-developer-beta). Offline tests passed; actual Chrome installation and popup testing remain unverified. No Chrome Web Store listing.
 - **iPhone and Android:** companion editions in development; native mobile releases are not yet available.
@@ -39,13 +43,17 @@ One Windows dashboard for your Jellyfin library, Sonarr, Radarr and torrent clie
 
 ## Installation
 
-Download [MediaArchivist v0.3.5](../../releases/tag/v0.3.5), an unsigned, self-contained Windows x64 installer. Verify its SHA-256 before running it: `ccb00daa36b7bed48bd2cc6da26f61d6d2f87f430704a1a0eb98c0f71194b82b`. Do not disable Windows security protections. Use a disposable test environment first. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
+**Newest portable beta:** download [v0.3.6-beta.2](https://github.com/giveme30colouring-ship-it/MediaArchivist/releases/tag/v0.3.6-beta.2), verify the ZIP SHA-256 `70D38C85E679BD1D96DCB79BC0C6787C1DCDDD95D5393CF30AC07BB6779984D5`, extract the entire folder and run `MediaArchivist.exe` first in a disposable Windows account or VM. Back up your settings/data and stop existing instances before replacing an installation. No automatic beta update; do not disable security protections.
+
+**Older installer:** Download [MediaArchivist v0.3.5](../../releases/tag/v0.3.5), an unsigned, self-contained Windows x64 installer. Verify its SHA-256 before running it: `ccb00daa36b7bed48bd2cc6da26f61d6d2f87f430704a1a0eb98c0f71194b82b`. Do not disable Windows security protections. Use a disposable test environment first. Install as the Windows user who will run the dashboard. On first launch the Archivist guide explains setup. Open Settings, enter your Jellyfin URL and API key, load profiles, select yours, and save. Optional Sonarr/Radarr, TMDB and torrent client configuration can be added later. The connection-test button checks values without saving them.
 
 Browser access is optional. Set a unique administrator password and optionally a different read-only password. Bind to localhost or a private LAN IP assigned to the computer. Use a trusted private LAN/VPN; HTTP is not independently encrypted. Do not forward the port to the public internet. A trusted HTTPS reverse proxy may be configured using the optional HTTPS origin setting.
 
 ## Build and tests
 
-Windows x64, .NET 8 SDK and Inno Setup 6:
+The main branch contains the earlier .NET 8 source. For the current .NET 10 portable beta, follow the instructions in the [optimized developer branch](../../tree/windows-v0.3.6-beta.2-optimized).
+
+Older main branch: Windows x64, .NET 8 SDK and Inno Setup 6:
 
 ```powershell
 powershell -File .\build.ps1
@@ -65,7 +73,7 @@ The integration test requires a recent Node runtime with WebSocket support and M
 
 ## Release status
 
-This is an experimental public preview, not a production-ready release. The previous v0.3.3 build passed clean Windows 10 x64 installation, uninstall and reinstall. The v0.3.4 rebrand passed all 18 native navigation pages and the synthetic browser integration suite (19 pages at four viewport widths). A Windows 10 upgrade preserved the executable, uninstall identity and all four existing data files; the startup shortcut did not migrate. The exact published v0.3.5 installer passed fresh installation on ComTEST2 and upgrade on ComTEST, preserving the four existing data files and startup preference; both installations launched successfully and rejected unauthenticated API requests. The local v0.3.5 synthetic browser suite also passed. Actual provider setup, upgrades from releases older than v0.3.3, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). The original application code and documentation are now MIT-licensed. Third-party components, service marks and artwork remain subject to separate rights; the full bundled installer is not yet cleared for unrestricted redistribution. See [licensing scope](LICENSING.md). Please do not post credentials, private library information or vulnerability details in public issues.
+This is an experimental public preview, not a production-ready release. The newest Windows portable beta passed 637/637 extracted payload checks, 44 browser groups and 9 HTTP security checks. The seven-day stability run is ongoing on an earlier separate candidate; it does not certify this optimized package. Physical mobile testing, signing, installer/upgrade testing for the optimized edition and real-provider interoperability remain incomplete. The following history refers to the earlier releases. The previous v0.3.3 build passed clean Windows 10 x64 installation, uninstall and reinstall. The v0.3.4 rebrand passed all 18 native navigation pages and the synthetic browser integration suite (19 pages at four viewport widths). A Windows 10 upgrade preserved the executable, uninstall identity and all four existing data files; the startup shortcut did not migrate. The exact published v0.3.5 installer passed fresh installation on ComTEST2 and upgrade on ComTEST, preserving the four existing data files and startup preference; both installations launched successfully and rejected unauthenticated API requests. The local v0.3.5 synthetic browser suite also passed. Actual provider setup, upgrades from releases older than v0.3.3, physical mobile/HTTPS testing, the seven-day stability test, independent security and redistribution/licensing review remain incomplete. Windows 11 compatibility has not been verified on a clean machine. See [release readiness](RELEASE-CHECKLIST.md), [security notes](SECURITY.md) and [feedback guide](FEEDBACK.md). The original application code and documentation are now MIT-licensed. Third-party components, service marks and artwork remain subject to separate rights; the full bundled installer is not yet cleared for unrestricted redistribution. See [licensing scope](LICENSING.md). Please do not post credentials, private library information or vulnerability details in public issues.
 
 ## Credits
 
