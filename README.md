@@ -4,6 +4,8 @@
 
 [Download the latest Windows x64 portable beta](https://github.com/giveme30colouring-ship-it/MediaArchivist/releases/download/v0.3.6-beta.2/Media-Archivist-0.3.6-beta.2-windows-x64-portable.zip) · [Release notes and SHA-256](https://github.com/giveme30colouring-ship-it/MediaArchivist/releases/tag/v0.3.6-beta.2)
 
+[Official download and platform guide](https://mediaarchivist-beta.inspiringdeer8.chatgpt.site/) · [Archivist Labs app directory](https://archivistlabs.co.uk/) · [Support by email](mailto:support@archivistlabs.co.uk)
+
 The portable beta is unsigned and self-contained (.NET 10). It is not an installer, Store release or production-ready build.
 
 ## Beta editions
